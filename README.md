@@ -2,4 +2,4 @@
 
 تطبيق ويب (PWA) يجمع الإجازات الرسمية وعطل المدارس والمناسبات الوطنية والمهرجانات والفعاليات في الإمارات لسنة 2027.
 
-الرابط: https://talalalshamsi.github.io/uae-calendar/
+الرابط: https://talalalshamsi.github.io/UAE-calendar/

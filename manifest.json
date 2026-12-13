@@ -1,0 +1,19 @@
+{
+ "name": "تقويم الإمارات 2027",
+ "short_name": "تقويم الإمارات",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbf8f3",
+ "theme_color": "#b3122b",
+ "icons": [
+  {
+   "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAADFBMVEX///8pHx20FC2zEisgfzYkAAAB+UlEQVR42u2ZO3LCMBCGfwuSgTEzpku6UNPADeIjpMhQcxTnBjkCNU2u4FMwlJSUpAjDZIg3hfEDS1pZkwcUq4o1H8uPdrVaiYDgMRSEFlpooYW+Svq9y5kIzqt9AGJMXUnMmlQfRyCym0QSS33UgzUDAftZbXaB/QzjxOR7ZXG4MipJbN9v8r23ql0b6I2Vzn48g4kdSjQ6Y1xu/jXyawY6/IaSABjaTc13fL5sG2aTHgac2aRvnjlT6rfQf0CX+86OYTqy7wgt9EXp8XLZfhW/EdEWwKT+1LaKwycAd4mX7rkXfe9F33rR1Z6642l6CVKmDzqfwXABhERJ8V7CzuDXHDgUHb1qU2MVUVq49KixPZB7TrKqI87cdPlohGOrjM11D6v2q0V+J83gmOi+PTrK1O7nU6FiLNz0FJ8eOyDR5hSTzL0DhjgJ6LXxPSlcRnR0+34tZOvB0X+lirGFJTg63S9kG4Kj6y5lo0hcTncpWxXpwiipZLeJTrUow1JSpaRJV7JNtLLJRteQLsoqe+TO2D7wQHlaGYLDrB1TcOx0bDhDKqacps46mBsbQBF59IN9kNcOmPHneQAfgf5KuoLL0wMGGvyrkg4DTfV7ttRdc1qddzqGz9kPU5HBd9RCdu1+MHXKpvptogV+rIhA/sUSWmihhb4S+htfQqBS+xb7FAAAAABJRU5ErkJggg==",
+   "sizes": "180x180",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

@@ -6,7 +6,8 @@
 <title>تقويم الإمارات 2027</title>
 <meta name="claude:search" content="تطبيق تقويم عربي يجمع الإجازات الرسمية والمناسبات الوطنية وعطل المدارس والمهرجانات والفعاليات الرياضية والمعارض في الإمارات لسنة 2027. فيه عد تنازلي لأقرب إجازة، عرض قائمة وعرض شهري، الإجازات الطويلة، التاريخ الهجري، المفضلة، وإضافة مناسبات شخصية. UAE holidays and events calendar app.">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#b3122b">
+<meta name="theme-color" content="#fcfaf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141110" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="تقويم الإمارات">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -14,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#14110f);--card:light-dark(#fff,#1f1a17);--ink:light-dark(#1b1613,#f3ece4);--mute:light-dark(#6b625a,#a99e93);--line:light-dark(#e8e0d5,#342c26);--red:#b3122b;--sand:light-dark(#f1e6d4,#2a221c);--deep:#1b1613}
+:root{color-scheme:light dark;--bg:light-dark(#fcfaf6,#141110);--card:light-dark(#fff,#1f1a17);--ink:light-dark(#1b1613,#f3ece4);--mute:light-dark(#6b625a,#a99e93);--line:light-dark(#e8e0d5,#342c26);--red:light-dark(#b0303f,#e0727c);--soft:light-dark(#fbefe9,#2a1c1d);--gold:light-dark(#d9a93a,#c99a33);--sand:light-dark(#f4ede3,#26201b);--deep:#1b1613}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
@@ -29,23 +30,24 @@ button,input,textarea{font:inherit;color:inherit}
 <body>
 
 <style>
-.hero{background:var(--red);color:#fff;padding:26px 0 20px}
-.hero .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.hero h1{font-size:clamp(30px,6vw,48px)}
-.hero .sub{opacity:.85;font-size:15px}
-.next{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:20px}
-.big{font-family:"Reem Kufi",sans-serif;font-size:clamp(64px,16vw,120px);line-height:.9}
-.big small{display:block;font-size:16px;font-family:"IBM Plex Sans Arabic";opacity:.85;margin-top:6px}
-.next h2{font-size:clamp(24px,4.5vw,36px)}
-.next p{margin:6px 0 0;opacity:.92}
-.ribbon{margin-top:20px;position:relative;height:60px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden}
-.ribbon i{position:absolute;bottom:18px;border-radius:2px}
-.ribbon i.h{top:0;background:#fff}.ribbon i.f{top:26px;background:rgba(255,255,255,.4)}.ribbon i.s{top:10px;height:8px;background:#ffd84a}
-.ribbon b{position:absolute;bottom:0;font-size:11px;font-weight:500;opacity:.85;transform:translateX(50%)}
-.ribbon .now{position:absolute;top:0;bottom:0;width:2px;background:#1b1613}
-.legend{display:flex;gap:14px;font-size:13px;opacity:.9;margin-top:8px;flex-wrap:wrap}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:#fff;margin-inline-end:6px;vertical-align:-1px}
-.legend .s::before{background:#ffd84a}.legend .f::before{background:rgba(255,255,255,.4)}
+.hero{padding:22px 0 6px}
+.hero .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.hero h1{font-size:clamp(26px,5vw,36px)}
+.hero .sub{color:var(--mute);font-size:14px}
+.next{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:18px;background:var(--soft);border-radius:22px;padding:20px 22px}
+.big{font-family:"Reem Kufi",sans-serif;font-size:clamp(56px,13vw,96px);line-height:.9;color:var(--red);text-align:center}
+.big small{display:block;font-size:14px;font-family:"IBM Plex Sans Arabic";color:var(--mute);margin-top:8px}
+.next h2{font-size:clamp(22px,4vw,30px)}
+.next p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.next span{color:var(--mute)}
+.ribbon{margin-top:16px;position:relative;height:46px;background:var(--sand);border-radius:12px;overflow:hidden}
+.ribbon i{position:absolute;bottom:18px;border-radius:3px}
+.ribbon i.h{top:6px;background:var(--red)}.ribbon i.f{top:20px;background:var(--line)}.ribbon i.s{top:13px;height:5px;background:var(--gold);opacity:.8}
+.ribbon b{position:absolute;bottom:2px;font-size:11px;font-weight:400;color:var(--mute);transform:translateX(50%)}
+.ribbon .now{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.6}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-inline-end:6px;vertical-align:0}
+.legend .s::before{background:var(--gold)}.legend .f::before{background:var(--line)}
 </style>
 <header class="hero">
  <div class="wrap">
@@ -57,50 +59,43 @@ button,input,textarea{font:inherit;color:inherit}
 </header>
 
 <style>
-.now-bar{background:var(--deep);color:#f3ece4;padding:12px 0}
+.now-bar{padding:8px 0 4px}
 .now-bar .wrap{display:flex;gap:10px;align-items:center;overflow-x:auto;scrollbar-width:none}
-.now-bar strong{flex:none;color:#ffd84a;font-size:14px}
-.pill{flex:none;background:rgba(255,255,255,.1);border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.now-bar strong{flex:none;color:var(--red);font-size:13px;font-weight:500}
+.pill{flex:none;background:var(--sand);color:var(--ink);border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
 </style>
 <div class="now-bar" id="nowbar" hidden><div class="wrap" id="nowlist"></div></div>
 
 <style>
-.lw{background:var(--sand);padding:24px 0}
-.lw h2{font-size:26px;margin-bottom:14px}
+.lw{padding:18px 0 8px}
+.lw h2{font-size:20px;margin-bottom:12px}
 .lwg{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
-.lwc{flex:0 0 min(78%,250px);scroll-snap-align:start;background:var(--card);border-radius:12px;padding:14px 16px;border-inline-start:6px solid var(--red)}
-.lwc .n{font-family:"Reem Kufi";font-size:34px;color:var(--red);line-height:1}
+.lwc{flex:0 0 min(78%,250px);scroll-snap-align:start;background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.lwc .n{font-family:"Reem Kufi";font-size:30px;color:var(--red);line-height:1}
 .lwc .n span{font-size:15px;color:var(--mute);font-family:"IBM Plex Sans Arabic"}
 .lwc h3{font-size:17px;margin:6px 0 2px;font-family:"IBM Plex Sans Arabic"}
 .lwc p{margin:0;font-size:14px;color:var(--mute)}
 </style>
-<style>
-.tb{background:var(--deep);color:#f3ece4;padding:22px 0}
-.tb .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.tb h2{font-size:clamp(22px,4vw,30px);color:#fff}
-.tb p{margin:4px 0 0;opacity:.8;font-size:15px}
-.tb a{background:#ffd84a;color:#1b1613;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 20px;min-height:44px;display:inline-flex;align-items:center}
-</style>
-<section class="tb"><div class="wrap"><div><h2>مناسبتك الجاية تستاهل دعوة تليق فيها</h2><p>دعوات رقمية وتنسيق مناسبات وهدايا مطبوعة بالأسماء من ترف</p></div><a href="https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar" target="_blank" rel="noopener">اطلب دعوتك من ترف</a></div></section>
 
 <section class="lw"><div class="wrap"><h2>الإجازات الطويلة</h2><div class="lwg" id="lw"></div></div></section>
 
 <style>
-.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0;margin-top:8px}
 .tools .wrap{display:grid;gap:8px}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sand);border-radius:12px;padding:4px;gap:4px}
 .tab{border:0;background:none;border-radius:9px;min-height:40px;cursor:pointer;font-weight:500}
-.tab[aria-selected=true]{background:var(--card);color:var(--red);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tab[aria-selected=true]{background:var(--card);color:var(--red);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+#flt[data-n]:not([data-n="0"])::after{content:attr(data-n);background:var(--red);color:#fff;border-radius:99px;font-size:11px;padding:0 6px;margin-inline-start:6px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;min-height:40px;cursor:pointer;font-size:14px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--soft);color:var(--red);border-color:var(--red)}
 .row{display:flex;gap:8px}
-#q{flex:1;font-size:16px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+#q{flex:1;font-size:16px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:44px}
 </style>
 <nav class="tools" aria-label="العرض والتصفية">
  <div class="wrap">
   <div class="tabs" role="tablist"><button class="tab" role="tab" data-v="list" aria-selected="true">القائمة</button><button class="tab" role="tab" data-v="month" aria-selected="false">الشهر</button><button class="tab" role="tab" data-v="mine" aria-selected="false">مناسباتي</button></div>
-  <div class="row" id="srow"><input id="q" type="search" placeholder="ابحث: عيد، تنس، الشارقة…"><button class="chip" id="fav" aria-pressed="false">★</button><button class="chip" id="past" aria-pressed="false">المنتهية</button></div>
+  <div class="row" id="srow"><input id="q" type="search" placeholder="ابحث: عيد، تنس، الشارقة…"><button class="chip" id="fav" aria-pressed="false">★</button><button class="chip" id="past" aria-pressed="false">المنتهية</button><button class="chip" id="flt" aria-pressed="false" aria-expanded="false">تصفية</button></div>
   <div class="chips" id="types"></div>
   <div class="chips" id="ems"></div>
  </div>
@@ -112,22 +107,22 @@ main{padding:6px 0 30px;min-height:60vh}
 .month h2{font-size:28px;display:flex;align-items:baseline;gap:10px}
 .month h2 small{font-size:14px;color:var(--mute);font-family:"IBM Plex Sans Arabic";font-weight:400}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px}
-.ev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:start}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:start}
 .ev.past{opacity:.55}
 .d{background:var(--sand);border-radius:10px;text-align:center;padding:8px 0;line-height:1.1}
 .d b{display:block;font-family:"Reem Kufi";font-size:26px}
 .d span{font-size:12px;color:var(--mute)}
-.ev.hol .d{background:var(--red);color:#fff}.ev.hol .d span{color:#ffe3e7}
-.ev.sch .d{background:#ffd84a;color:#1b1613}.ev.sch .d span{color:#5a4a00}
+.ev.hol .d{background:var(--soft);color:var(--red)}.ev.hol .d span{color:var(--red);opacity:.8}
+.ev.sch .d{background:color-mix(in srgb,var(--gold) 28%,var(--card))}
 .ev.mine .d{background:var(--ink);color:var(--bg)}.ev.mine .d span{color:inherit;opacity:.7}
 .ev h3{font-size:18px;font-family:"IBM Plex Sans Arabic";font-weight:700}
 .meta{font-size:13px;color:var(--mute);margin-top:4px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .tag{font-size:12px;border-radius:6px;padding:2px 8px;background:var(--sand)}
-.tag.x{background:#ffd84a;color:#1b1613}.tag.c{background:var(--red);color:#fff}
+.tag.x{background:color-mix(in srgb,var(--gold) 30%,var(--card))}.tag.c{background:var(--soft);color:var(--red)}
 .ev p{margin:6px 0 0;font-size:14px}
 .acts{display:flex;gap:14px;margin-top:8px;font-size:13px;flex-wrap:wrap}
-.acts a.tf{background:var(--red);color:#fff;border-radius:6px;padding:4px 10px;min-height:0}
+.acts a.tf{background:var(--soft);border-radius:8px;padding:4px 10px;min-height:0}
 .acts a,.acts button{color:var(--red);text-decoration:none;font-weight:500;background:none;border:0;padding:0;cursor:pointer;min-height:32px}
 .star{border:0;background:none;font-size:22px;color:var(--line);cursor:pointer;width:44px;height:44px;margin:-8px -8px 0 0}
 .star[aria-pressed=true]{color:var(--red)}
@@ -144,14 +139,14 @@ main{padding:6px 0 30px;min-height:60vh}
 .wd{text-align:center;font-size:12px;color:var(--mute);padding:4px 0}
 .dc{border:0;background:var(--card);border-radius:10px;aspect-ratio:1/1.05;padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:15px;outline-offset:-2px;max-height:86px}
 .dc.we{background:var(--sand)}
-.dc.h{background:var(--red);color:#fff}
-.dc.sc{box-shadow:inset 0 -5px 0 #ffd84a}
+.dc.h{background:var(--soft);color:var(--red);font-weight:700}
+.dc.sc{box-shadow:inset 0 -4px 0 var(--gold)}
 .dc.t{outline:2px solid var(--ink)}
 .dc.sel{outline:3px solid var(--red)}
 .dc.o{visibility:hidden}
 .dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--mute)}
-.dc.h .dots i{background:#fff}
+
 .dots i.cul{background:#7a4fd6}.dots i.shop{background:#e07b00}.dots i.spt{background:#0a7d6e}.dots i.exh{background:#2a5bd7}.dots i.nat,.dots i.rel{background:var(--red)}.dots i.mine{background:var(--ink)}
 .hij{font-size:13px;color:var(--mute);margin-top:4px}
 #dayl h3{font-size:20px;margin:18px 0 0}
@@ -183,6 +178,15 @@ dialog input,dialog textarea{font-size:16px;border:1px solid var(--line);border-
  <div class="fend"><button class="btn" value="ok">حفظ</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button><button class="btn ghost" id="fdel" type="button" hidden>حذف</button></div>
 </form></dialog>
 <div class="toast" id="toast" hidden></div>
+
+<style>
+.tb{margin:28px 0 8px}
+.tb .wrap>div{background:var(--soft);border-radius:22px;padding:22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tb h2{font-size:clamp(20px,3.5vw,26px)}
+.tb p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tb a{background:var(--red);color:#fff;text-decoration:none;font-weight:500;border-radius:12px;padding:12px 20px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<section class="tb"><div class="wrap"><div><div><h2>مناسبتك الجاية تستاهل دعوة تليق فيها</h2><p>دعوات رقمية وتنسيق مناسبات وهدايا مطبوعة بالأسماء من ترف</p></div><a href="https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar" target="_blank" rel="noopener">اطلب دعوتك من ترف</a></div></div></section>
 
 <style>
 .note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:10px;padding-bottom:30px}
@@ -305,13 +309,13 @@ const hols=B.filter(x=>x.ty==='hol').sort((a,b)=>a.S-b.S);
  document.getElementById('lw').innerHTML=out.filter(o=>o.n>=3).map(o=>`<div class="lwc"><div class="n">${o.n} <span>أيام</span></div><h3>${esc(o.t)}</h3><p>${W[o.a.getDay()]} ${o.a.getDate()} ${M[o.a.getMonth()]} ← ${W[o.b.getDay()]} ${o.b.getDate()} ${M[o.b.getMonth()]}${o.t==='عيد الفطر'?'<br>تصير 6 أيام إذا اكتمل رمضان':''}</p></div>`).join('')}
 
 // state
-const st={v:'list',ty:'all',em:'all',q:'',fav:false,past:false,cm:null,sel:null};
+const st={flt:false,v:'list',ty:'all',em:'all',q:'',fav:false,past:false,cm:null,sel:null};
 const mk=(el,obj,key,lab)=>{el.innerHTML=Object.entries(lab?{all:lab,...obj}:obj).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${st[key]===k}">${v}</button>`).join('');
  el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st[key]=b.dataset.k;[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));render()}};
 mk(document.getElementById('types'),T,'ty','الكل');mk(document.getElementById('ems'),E,'em');
 document.getElementById('q').oninput=e=>{st.q=e.target.value.trim();render()};
 const tg=(id,k)=>{const b=document.getElementById(id);b.onclick=()=>{st[k]=!st[k];b.setAttribute('aria-pressed',st[k]);render()}};
-tg('fav','fav');tg('past','past');
+tg('fav','fav');tg('past','past');tg('flt','flt');document.getElementById('flt').addEventListener('click',e=>e.currentTarget.setAttribute('aria-expanded',st.flt));
 document.getElementById('fav').title='المفضلة';document.getElementById('past').title='إظهار المنتهية';
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;st.v=b.dataset.v;
  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));render();window.scrollTo({top:document.querySelector('.tools').offsetTop,behavior:'smooth'})};
@@ -340,7 +344,7 @@ function card(x){
 
 const main=document.getElementById('main');
 function render(){
- document.getElementById('types').hidden=st.v==='mine';document.getElementById('ems').hidden=st.v==='mine';document.getElementById('srow').hidden=st.v==='mine';
+ const sf=st.v!=='mine'&&st.flt;document.getElementById('types').hidden=!sf;document.getElementById('ems').hidden=!sf;const fb2=document.getElementById('flt');fb2.dataset.n=(st.ty!=='all')+(st.em!=='all');document.getElementById('srow').hidden=st.v==='mine';
  if(st.v==='list')return renderList();
  if(st.v==='month')return renderMonth();
  renderMine()}

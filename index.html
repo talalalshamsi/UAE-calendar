@@ -74,6 +74,15 @@ button,input,textarea{font:inherit;color:inherit}
 .lwc h3{font-size:17px;margin:6px 0 2px;font-family:"IBM Plex Sans Arabic"}
 .lwc p{margin:0;font-size:14px;color:var(--mute)}
 </style>
+<style>
+.tb{background:var(--deep);color:#f3ece4;padding:22px 0}
+.tb .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tb h2{font-size:clamp(22px,4vw,30px);color:#fff}
+.tb p{margin:4px 0 0;opacity:.8;font-size:15px}
+.tb a{background:#ffd84a;color:#1b1613;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 20px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<section class="tb"><div class="wrap"><div><h2>مناسبتك الجاية تستاهل دعوة تليق فيها</h2><p>دعوات رقمية وتنسيق مناسبات وهدايا مطبوعة بالأسماء من ترف</p></div><a href="https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar" target="_blank" rel="noopener">اطلب دعوتك من ترف</a></div></section>
+
 <section class="lw"><div class="wrap"><h2>الإجازات الطويلة</h2><div class="lwg" id="lw"></div></div></section>
 
 <style>
@@ -118,6 +127,7 @@ main{padding:6px 0 30px;min-height:60vh}
 .tag.x{background:#ffd84a;color:#1b1613}.tag.c{background:var(--red);color:#fff}
 .ev p{margin:6px 0 0;font-size:14px}
 .acts{display:flex;gap:14px;margin-top:8px;font-size:13px;flex-wrap:wrap}
+.acts a.tf{background:var(--red);color:#fff;border-radius:6px;padding:4px 10px;min-height:0}
 .acts a,.acts button{color:var(--red);text-decoration:none;font-weight:500;background:none;border:0;padding:0;cursor:pointer;min-height:32px}
 .star{border:0;background:none;font-size:22px;color:var(--line);cursor:pointer;width:44px;height:44px;margin:-8px -8px 0 0}
 .star[aria-pressed=true]{color:var(--red)}
@@ -178,13 +188,16 @@ dialog input,dialog textarea{font-size:16px;border:1px solid var(--line);border-
 .note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:10px;padding-bottom:30px}
 </style>
 <footer class="wrap note">
- التواريخ الهجرية (رمضان، العيدان، عرفة، رأس السنة الهجرية، المولد) متوقعة فلكياً وتُؤكَّد برؤية الهلال. الإجازات الرسمية حسب قرار مجلس الوزراء رقم 27 لسنة 2024 للقطاعين. عطل المدارس من التقويم الأكاديمي لوزارة التربية والتعليم 2026-2027، وبعض المدارس الخاصة قد تختلف. فعاليات دبي من أجندة التجزئة 2027. «موعد تقريبي» يعني أن الجهة المنظمة لم تعلن التاريخ بعد. آخر تحديث: ديسمبر 2026.
+ التواريخ الهجرية (رمضان، العيدان، عرفة، رأس السنة الهجرية، المولد) متوقعة فلكياً وتُؤكَّد برؤية الهلال. الإجازات الرسمية حسب قرار مجلس الوزراء رقم 27 لسنة 2024 للقطاعين. عطل المدارس من التقويم الأكاديمي لوزارة التربية والتعليم 2026-2027، وبعض المدارس الخاصة قد تختلف. فعاليات دبي من أجندة التجزئة 2027. «موعد تقريبي» يعني أن الجهة المنظمة لم تعلن التاريخ بعد. آخر تحديث: ديسمبر 2026. · <a href="privacy.html" style="color:inherit">سياسة الخصوصية</a> · من تطوير <a href="https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar" style="color:inherit">ترف</a>
 </footer>
 
 <script>
 {
 const T={hol:'إجازة رسمية',sch:'عطل المدارس',nat:'مناسبة وطنية',rel:'دينية',shop:'تسوق ومهرجانات',cul:'ثقافة وترفيه',spt:'رياضة',exh:'معارض',mine:'مناسباتي'};
 const E={all:'كل الإمارات',fed:'اتحادي',dxb:'دبي',auh:'أبوظبي',shj:'الشارقة'};
+// روابط قابلة للتعديل: ضع رابط العمولة من Platinumlist هنا بعد التسجيل
+const TARAF='https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar';
+const TICKETS='https://platinumlist.net/ar/';
 const B=[
 {t:'رأس السنة الميلادية',s:'2027-01-01',ty:'hol',em:'fed',st:'c',p:'إجازة رسمية ليوم واحد.'},
 {t:'عطلة الشتاء للمدارس',s:'2026-12-14',e:'2027-01-03',ty:'sch',em:'fed',st:'c',p:'3 أسابيع، والدوام يرجع الاثنين 4 يناير.'},
@@ -197,15 +210,15 @@ const B=[
 {t:'حق الليلة',s:'2027-01-24',ty:'rel',em:'fed',st:'x',p:'منتصف شعبان، احتفال تراثي للأطفال. فعاليات في دبي آخر أسبوع من يناير.'},
 {t:'مهرجان الشارقة للأضواء',s:'2027-01-25',e:'2027-02-07',ty:'cul',em:'shj',st:'m',l:'يناير–فبراير، يُعلن الموعد',p:'عروض ضوئية على معالم الشارقة وقرية الأضواء.'},
 {t:'احتفالات رأس السنة الصينية',s:'2027-01-29',e:'2027-02-07',ty:'cul',em:'dxb',st:'c',p:'عروض وفوانيس في مراكز دبي.'},
-{t:'مبادلة أبوظبي المفتوحة للتنس',s:'2027-01-30',e:'2027-02-06',ty:'spt',em:'auh',st:'c',p:'الدورة الخامسة، مدينة زايد الرياضية.'},
+{t:'مبادلة أبوظبي المفتوحة للتنس',u:'https://www.mubadalaabudhabiopen.com',s:'2027-01-30',e:'2027-02-06',ty:'spt',em:'auh',st:'c',p:'الدورة الخامسة، مدينة زايد الرياضية.'},
 {t:'بداية شهر رمضان',s:'2027-02-08',ty:'rel',em:'fed',st:'x',p:'متوقع فلكياً.'},
 {t:'موسم الولفة (رمضان والعيد)',s:'2027-02-08',e:'2027-03-14',ty:'shop',em:'dxb',st:'c',p:'أسواق وفعاليات رمضانية وعروض العيد في دبي.'},
-{t:'بطولة دبي للتنس',s:'2027-02-14',e:'2027-02-27',ty:'spt',em:'dxb',st:'c',p:'أسبوع للسيدات ثم أسبوع للرجال، ملعب دبي ديوتي فري.'},
+{t:'بطولة دبي للتنس',u:'https://www.dubaidutyfreetennischampionships.com',s:'2027-02-14',e:'2027-02-27',ty:'spt',em:'dxb',st:'c',p:'أسبوع للسيدات ثم أسبوع للرجال، ملعب دبي ديوتي فري.'},
 {t:'يوم زايد للعمل الإنساني',s:'2027-02-26',ty:'nat',em:'fed',st:'x',p:'19 رمضان.'},
 {t:'عيد الفطر',s:'2027-03-09',e:'2027-03-11',ty:'hol',em:'fed',st:'x',p:'3 أيام، وتصير 4 (حتى 12 مارس) إذا اكتمل رمضان 30 يوماً.'},
 {t:'يوم الطفل الإماراتي',s:'2027-03-15',ty:'nat',em:'fed',st:'c',p:'مناسبة سنوية.'},
 {t:'يوم الأم',s:'2027-03-21',ty:'nat',em:'fed',st:'c',p:'مناسبة سنوية، ليست إجازة.'},
-{t:'كأس دبي العالمي للخيول (31)',s:'2027-03-27',ty:'spt',em:'dxb',st:'c',p:'ميدان، أغلى أمسية سباقات في العالم.'},
+{t:'كأس دبي العالمي للخيول (31)',u:'https://dubairacingclub.com',s:'2027-03-27',ty:'spt',em:'dxb',st:'c',p:'ميدان، أغلى أمسية سباقات في العالم.'},
 {t:'عطلة الربيع للمدارس',s:'2027-04-05',e:'2027-04-11',ty:'sch',em:'fed',st:'c',p:'أسبوع واحد، والدوام يرجع 12 أبريل.'},
 {t:'مهرجان دبي للرياضات الإلكترونية والألعاب',s:'2027-04-09',e:'2027-04-25',ty:'cul',em:'dxb',st:'c',p:'الدورة السادسة: بطولات وتجارب ألعاب.'},
 {t:'GameExpo',s:'2027-04-23',e:'2027-04-25',ty:'exh',em:'dxb',st:'c',p:'مركز دبي التجاري العالمي.'},
@@ -226,7 +239,7 @@ const B=[
 {t:'تحدي دبي للياقة (11)',s:'2027-10-30',e:'2027-11-28',ty:'spt',em:'dxb',st:'c',p:'30 دقيقة رياضة يومياً لمدة 30 يوماً.'},
 {t:'معرض الشارقة الدولي للكتاب',s:'2027-11-01',e:'2027-11-15',ty:'exh',em:'shj',st:'m',l:'نوفمبر، يُعلن الموعد',p:'إكسبو الشارقة.'},
 {t:'يوم العلم',s:'2027-11-03',ty:'nat',em:'fed',st:'c',p:'رفع العلم في الجهات والمدارس.'},
-{t:'معرض دبي للطيران (20)',s:'2027-11-15',e:'2027-11-19',ty:'exh',em:'dxb',st:'c',p:'دبي وورلد سنترال، عروض جوية.'},
+{t:'معرض دبي للطيران (20)',u:'https://www.dubaiairshow.aero',s:'2027-11-15',e:'2027-11-19',ty:'exh',em:'dxb',st:'c',p:'دبي وورلد سنترال، عروض جوية.'},
 {t:'احتفالات عيد الاتحاد في دبي',s:'2027-11-29',e:'2027-12-03',ty:'nat',em:'dxb',st:'c',p:'فعاليات ثقافية وعروض تسوق.'},
 {t:'يوم الشهيد',s:'2027-11-30',ty:'nat',em:'fed',st:'c',p:'يوم الوفاء لشهداء الوطن.'},
 {t:'عيد الاتحاد 56',s:'2027-12-02',e:'2027-12-03',ty:'hol',em:'fed',st:'c',p:'يومان، الخميس والجمعة.'},
@@ -307,6 +320,9 @@ const match=x=>(st.ty==='all'||x.ty===st.ty)&&(st.em==='all'||x.em===st.em||(st.
 const gcal=x=>{const f=d=>iso(d).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+f(x.S)+'/'+f(add(x.Ee,1))+'&details='+encodeURIComponent((x.p||'')+' — تقويم الإمارات 2027')};
 const wa=x=>'https://wa.me/?text='+encodeURIComponent(x.t+'\n'+rng(x)+(x.p?'\n'+x.p:''));
 
+const book=x=>{const u=x.u||(['spt','exh','cul'].includes(x.ty)&&x.st!=='m'?TICKETS:'');return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${x.u?'الموقع الرسمي':'التذاكر'}</a>`:''};
+const INV=/عيد|الاتحاد|رمضان|حق الليلة|يوم الأم|المرأة|الطفل|رأس السنة/;
+const inv=x=>(x.ty==='mine'||INV.test(x.t))&&x.Ee>=today?`<a class="tf" href="${TARAF}" target="_blank" rel="noopener">دعوة رقمية من ترف</a>`:'';
 function card(x){
  const past=x.Ee<today,n=diff(x.S),on=x.S<=today&&x.Ee>=today,s=ST[x.st];
  const when=on?'يجري الآن':past?'انتهى':n===1?'غداً':'بعد '+n+' يوماً';
@@ -315,7 +331,7 @@ function card(x){
   <div><h3>${esc(x.t)}</h3><div class="meta">${esc(rng(x))}${x.l?'':' · '+esc(hij(x.S))}</div>
    <div class="tags"><span class="tag">${T[x.ty]}</span>${x.ty==='mine'?'':`<span class="tag">${E[x.em]}</span><span class="tag ${s[1]}">${s[0]}</span>`}<span class="tag">${when}</span></div>
    ${x.p?`<p>${esc(x.p)}</p>`:''}
-   <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div>
+   <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${book(x)}${inv(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div>
   <button class="star" data-id="${esc(x.id)}" aria-pressed="${favs.has(x.id)}" aria-label="مفضلة">★</button></article>`}
 
 const main=document.getElementById('main');

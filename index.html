@@ -197,13 +197,15 @@ const T={hol:'إجازة رسمية',sch:'عطل المدارس',nat:'مناسب
 const E={all:'كل الإمارات',fed:'اتحادي',dxb:'دبي',auh:'أبوظبي',shj:'الشارقة'};
 // روابط قابلة للتعديل: ضع رابط العمولة من Platinumlist هنا بعد التسجيل
 const TARAF='https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar';
-const TICKETS='https://platinumlist.net/ar/';
+const AFF='https://platinumlist.net/aff/?ref=ymu2owq&link=';
+const PLC={dxb:'https://dubai.platinumlist.net/ar/',auh:'https://abu-dhabi.platinumlist.net/ar/',shj:'https://sharjah.platinumlist.net/ar/',fed:'https://dubai.platinumlist.net/ar/'};
+const aff=u=>AFF+encodeURIComponent(u);
 const B=[
 {t:'رأس السنة الميلادية',s:'2027-01-01',ty:'hol',em:'fed',st:'c',p:'إجازة رسمية ليوم واحد.'},
 {t:'عطلة الشتاء للمدارس',s:'2026-12-14',e:'2027-01-03',ty:'sch',em:'fed',st:'c',p:'3 أسابيع، والدوام يرجع الاثنين 4 يناير.'},
 {t:'مهرجان دبي للتسوق (الدورة 32)',s:'2026-12-04',e:'2027-01-17',ty:'shop',em:'dxb',st:'c',p:'عروض وسحوبات وحفلات وألعاب نارية في أنحاء دبي.'},
 {t:'مهرجان الشيخ زايد',s:'2026-10-30',e:'2027-03-14',ty:'cul',em:'auh',st:'c',p:'الوثبة: أجنحة عالمية وتراث وعروض.'},
-{t:'القرية العالمية (الموسم 31)',s:'2026-10-14',e:'2027-05-15',ty:'cul',em:'dxb',st:'m',l:'حتى مايو 2027',p:'أجنحة الدول والمطاعم والعروض. يُعلن يوم الإغلاق لاحقاً.'},
+{t:'القرية العالمية (الموسم 31)',pl:'https://dubai.platinumlist.net/ar/event-tickets/global-village',s:'2026-10-14',e:'2027-05-15',ty:'cul',em:'dxb',st:'m',l:'حتى مايو 2027',p:'أجنحة الدول والمطاعم والعروض. يُعلن يوم الإغلاق لاحقاً.'},
 {t:'ملتقى الشارقة للشعر العربي (23)',s:'2027-01-01',e:'2027-01-31',ty:'cul',em:'shj',st:'m',l:'خلال يناير',p:'ضمن برنامج دائرة الثقافة بالشارقة.'},
 {t:'مهرجان خورفكان المسرحي (12)',s:'2027-01-01',e:'2027-01-31',ty:'cul',em:'shj',st:'m',l:'خلال يناير',p:'يُعلن اليوم لاحقاً.'},
 {t:'مهرجان الشارقة للشعر النبطي (21)',s:'2027-01-20',e:'2027-01-31',ty:'cul',em:'shj',st:'m',l:'آخر يناير',p:'يختتم شهر يناير.'},
@@ -212,7 +214,7 @@ const B=[
 {t:'احتفالات رأس السنة الصينية',s:'2027-01-29',e:'2027-02-07',ty:'cul',em:'dxb',st:'c',p:'عروض وفوانيس في مراكز دبي.'},
 {t:'مبادلة أبوظبي المفتوحة للتنس',u:'https://www.mubadalaabudhabiopen.com',s:'2027-01-30',e:'2027-02-06',ty:'spt',em:'auh',st:'c',p:'الدورة الخامسة، مدينة زايد الرياضية.'},
 {t:'بداية شهر رمضان',s:'2027-02-08',ty:'rel',em:'fed',st:'x',p:'متوقع فلكياً.'},
-{t:'موسم الولفة (رمضان والعيد)',s:'2027-02-08',e:'2027-03-14',ty:'shop',em:'dxb',st:'c',p:'أسواق وفعاليات رمضانية وعروض العيد في دبي.'},
+{t:'موسم الولفة (رمضان والعيد)',pl:'https://dubai.platinumlist.net/ar/ramadan',s:'2027-02-08',e:'2027-03-14',ty:'shop',em:'dxb',st:'c',p:'أسواق وفعاليات رمضانية وعروض العيد في دبي.'},
 {t:'بطولة دبي للتنس',u:'https://www.dubaidutyfreetennischampionships.com',s:'2027-02-14',e:'2027-02-27',ty:'spt',em:'dxb',st:'c',p:'أسبوع للسيدات ثم أسبوع للرجال، ملعب دبي ديوتي فري.'},
 {t:'يوم زايد للعمل الإنساني',s:'2027-02-26',ty:'nat',em:'fed',st:'x',p:'19 رمضان.'},
 {t:'عيد الفطر',s:'2027-03-09',e:'2027-03-11',ty:'hol',em:'fed',st:'x',p:'3 أيام، وتصير 4 (حتى 12 مارس) إذا اكتمل رمضان 30 يوماً.'},
@@ -320,7 +322,9 @@ const match=x=>(st.ty==='all'||x.ty===st.ty)&&(st.em==='all'||x.em===st.em||(st.
 const gcal=x=>{const f=d=>iso(d).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+f(x.S)+'/'+f(add(x.Ee,1))+'&details='+encodeURIComponent((x.p||'')+' — تقويم الإمارات 2027')};
 const wa=x=>'https://wa.me/?text='+encodeURIComponent(x.t+'\n'+rng(x)+(x.p?'\n'+x.p:''));
 
-const book=x=>{const u=x.u||(['spt','exh','cul'].includes(x.ty)&&x.st!=='m'?TICKETS:'');return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${x.u?'الموقع الرسمي':'التذاكر'}</a>`:''};
+const book=x=>{if(x.Ee<today)return '';let s='';
+ if(x.pl||(['spt','exh','cul'].includes(x.ty)&&x.st!=='m'))s+=`<a href="${aff(x.pl||PLC[x.em]||PLC.dxb)}" target="_blank" rel="noopener sponsored">التذاكر</a>`;
+ if(x.u)s+=`<a href="${esc(x.u)}" target="_blank" rel="noopener">الموقع الرسمي</a>`;return s};
 const INV=/عيد|الاتحاد|رمضان|حق الليلة|يوم الأم|المرأة|الطفل|رأس السنة/;
 const inv=x=>(x.ty==='mine'||INV.test(x.t))&&x.Ee>=today?`<a class="tf" href="${TARAF}" target="_blank" rel="noopener">دعوة رقمية من ترف</a>`:'';
 function card(x){

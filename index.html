@@ -192,7 +192,9 @@ dialog input,dialog textarea{font-size:16px;border:1px solid var(--line);border-
 .note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:10px;padding-bottom:30px}
 </style>
 <footer class="wrap note">
- التواريخ الهجرية (رمضان، العيدان، عرفة، رأس السنة الهجرية، المولد) متوقعة فلكياً وتُؤكَّد برؤية الهلال. الإجازات الرسمية حسب قرار مجلس الوزراء رقم 27 لسنة 2024 للقطاعين. عطل المدارس من التقويم الأكاديمي لوزارة التربية والتعليم 2026-2027، وبعض المدارس الخاصة قد تختلف. فعاليات دبي من أجندة التجزئة 2027. «موعد تقريبي» يعني أن الجهة المنظمة لم تعلن التاريخ بعد. آخر تحديث: ديسمبر 2026. · <a href="privacy.html" style="color:inherit">سياسة الخصوصية</a> · من تطوير <a href="https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar" style="color:inherit">ترف</a>
+ التواريخ الهجرية (رمضان، العيدان، عرفة، رأس السنة الهجرية، المولد) متوقعة فلكياً وتُؤكَّد برؤية الهلال. الإجازات الرسمية حسب قرار مجلس الوزراء رقم 27 لسنة 2024 للقطاعين. عطل المدارس من التقويم الأكاديمي لوزارة التربية والتعليم 2026-2027، وبعض المدارس الخاصة قد تختلف. فعاليات دبي من أجندة التجزئة 2027. «موعد تقريبي» يعني أن الجهة المنظمة لم تعلن التاريخ بعد. آخر تحديث: ديسمبر 2026.
+ <div id="offs" style="margin-top:10px"></div>
+ <a href="privacy.html" style="color:inherit">سياسة الخصوصية</a> · من تطوير <a href="https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar" style="color:inherit">ترف</a>
 </footer>
 
 <script>
@@ -204,6 +206,16 @@ const TARAF='https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar';
 const AFF='https://platinumlist.net/aff/?ref=ymu2owq&link=';
 const PLC={dxb:'https://dubai.platinumlist.net/ar/',auh:'https://abu-dhabi.platinumlist.net/ar/',shj:'https://sharjah.platinumlist.net/ar/',fed:'https://dubai.platinumlist.net/ar/'};
 const aff=u=>AFF+encodeURIComponent(u);
+// المصادر الرسمية الحكومية للتأكد من المواعيد
+const OFF={
+ hol:['https://u.ae/ar/information-and-services/public-holidays-and-religious-affairs/public-holidays','بوابة حكومة الإمارات: العطلات الرسمية'],
+ rel:['https://u.ae/ar/information-and-services/public-holidays-and-religious-affairs','بوابة حكومة الإمارات: العطل والمناسبات الدينية'],
+ sch:['https://www.moe.gov.ae/Ar/MediaCenter/News/Pages/MOE-announces-the-academic-calendar-for-the-next-3-years.aspx','وزارة التربية والتعليم: التقويم الأكاديمي'],
+ dxb:['https://www.visitdubai.com/ar/festivals-and-events/dubai-events-calendar','دائرة الاقتصاد والسياحة في دبي: جدول الفعاليات'],
+ auh:['https://visitabudhabi.ae/en/events','دائرة الثقافة والسياحة أبوظبي: الفعاليات'],
+ shj:['https://www.visitsharjah.com/events/','هيئة الشارقة للتطوير التجاري والسياحي: الفعاليات']
+};
+const offk=x=>x.ty==='mine'?null:OFF[x.ty]?x.ty:OFF[x.em]?x.em:null;
 const B=[
 {t:'رأس السنة الميلادية',s:'2027-01-01',ty:'hol',em:'fed',st:'c',p:'إجازة رسمية ليوم واحد.'},
 {t:'عطلة الشتاء للمدارس',s:'2026-12-14',e:'2027-01-03',ty:'sch',em:'fed',st:'c',p:'3 أسابيع، والدوام يرجع الاثنين 4 يناير.'},
@@ -341,7 +353,7 @@ function card(x){
   <div><h3>${esc(x.t)}</h3><div class="meta">${esc(rng(x))}${x.l?'':' · '+esc(hij(x.S))}</div>
    <div class="tags"><span class="tag">${T[x.ty]}</span>${x.ty==='mine'?'':`<span class="tag">${E[x.em]}</span><span class="tag ${s[1]}">${s[0]}</span>`}<span class="tag">${when}</span></div>
    ${x.p?`<p>${esc(x.p)}</p>`:''}
-   <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${book(x)}${inv(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div>
+   <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${offk(x)?`<a href="${OFF[offk(x)][0]}" target="_blank" rel="noopener">المصدر الرسمي</a>`:''}${book(x)}${inv(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div>
   <button class="star" data-id="${esc(x.id)}" aria-pressed="${favs.has(x.id)}" aria-label="مفضلة">★</button></article>`}
 
 const main=document.getElementById('main');
@@ -411,6 +423,7 @@ main.onclick=e=>{
  const n=e.target.closest('.nav');if(n){st.cm=new Date(st.cm.getFullYear(),st.cm.getMonth()+ +n.dataset.n,1);st.sel=null;render();return}
  const d=e.target.closest('.dc[data-d]');if(d){const v=pd(d.dataset.d);st.sel=st.sel&&+st.sel===+v?null:v;render();document.getElementById('dayl').scrollIntoView({behavior:'smooth',block:'nearest'})}};
 render();
+document.getElementById('offs').innerHTML='تأكد من المواعيد من المصادر الرسمية: '+Object.values(OFF).map(([u,n])=>`<a href="${u}" target="_blank" rel="noopener" style="color:inherit">${n}</a>`).join(' · ');
 }
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>

@@ -122,7 +122,6 @@ main{padding:6px 0 30px;min-height:60vh}
 .tag.x{background:color-mix(in srgb,var(--gold) 30%,var(--card))}.tag.c{background:var(--soft);color:var(--red)}
 .ev p{margin:6px 0 0;font-size:14px}
 .acts{display:flex;gap:14px;margin-top:8px;font-size:13px;flex-wrap:wrap}
-.acts a.tf{background:var(--soft);border-radius:8px;padding:4px 10px;min-height:0}
 .acts a,.acts button{color:var(--red);text-decoration:none;font-weight:500;background:none;border:0;padding:0;cursor:pointer;min-height:32px}
 .star{border:0;background:none;font-size:22px;color:var(--line);cursor:pointer;width:44px;height:44px;margin:-8px -8px 0 0}
 .star[aria-pressed=true]{color:var(--red)}
@@ -179,14 +178,6 @@ dialog input,dialog textarea{font-size:16px;border:1px solid var(--line);border-
 </form></dialog>
 <div class="toast" id="toast" hidden></div>
 
-<style>
-.tb{margin:28px 0 8px}
-.tb .wrap>div{background:var(--soft);border-radius:22px;padding:22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.tb h2{font-size:clamp(20px,3.5vw,26px)}
-.tb p{margin:4px 0 0;color:var(--mute);font-size:15px}
-.tb a{background:var(--red);color:#fff;text-decoration:none;font-weight:500;border-radius:12px;padding:12px 20px;min-height:44px;display:inline-flex;align-items:center}
-</style>
-<section class="tb"><div class="wrap"><div><div><h2>مناسبتك الجاية تستاهل دعوة تليق فيها</h2><p>دعوات رقمية وتنسيق مناسبات وهدايا مطبوعة بالأسماء من ترف</p></div><a href="https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar" target="_blank" rel="noopener">اطلب دعوتك من ترف</a></div></div></section>
 
 <style>
 .note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:10px;padding-bottom:30px}
@@ -202,7 +193,6 @@ dialog input,dialog textarea{font-size:16px;border:1px solid var(--line);border-
 const T={hol:'إجازة رسمية',sch:'عطل المدارس',nat:'مناسبة وطنية',rel:'دينية',shop:'تسوق ومهرجانات',cul:'ثقافة وترفيه',spt:'رياضة',exh:'معارض',mine:'مناسباتي'};
 const E={all:'كل الإمارات',fed:'اتحادي',dxb:'دبي',auh:'أبوظبي',ain:'العين',dhf:'الظفرة',shj:'الشارقة'};
 // روابط قابلة للتعديل: ضع رابط العمولة من Platinumlist هنا بعد التسجيل
-const TARAF='https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar';
 const AFF='https://platinumlist.net/aff/?ref=ymu2owq&link=';
 const PLC={dxb:'https://dubai.platinumlist.net/ar/',auh:'https://abu-dhabi.platinumlist.net/ar/',shj:'https://sharjah.platinumlist.net/ar/',fed:'https://dubai.platinumlist.net/ar/'};
 const aff=u=>AFF+encodeURIComponent(u);
@@ -357,8 +347,6 @@ const wa=x=>'https://wa.me/?text='+encodeURIComponent(x.t+'\n'+rng(x)+(x.p?'\n'+
 const book=x=>{if(x.Ee<today)return '';let s='';
  if(x.pl||(PLC[x.em]&&['spt','exh','cul'].includes(x.ty)&&!['m','e'].includes(x.st)))s+=`<a href="${aff(x.pl||PLC[x.em])}" target="_blank" rel="noopener sponsored">التذاكر</a>`;
  if(x.u)s+=`<a href="${esc(x.u)}" target="_blank" rel="noopener">الموقع الرسمي</a>`;return s};
-const INV=/عيد|الاتحاد|رمضان|حق الليلة|يوم الأم|المرأة|الطفل|رأس السنة/;
-const inv=x=>(x.ty==='mine'||INV.test(x.t))&&x.Ee>=today?`<a class="tf" href="${TARAF}" target="_blank" rel="noopener">دعوة رقمية من ترف</a>`:'';
 function card(x){
  const past=x.Ee<today,n=diff(x.S),on=x.S<=today&&x.Ee>=today,s=ST[x.st];
  const when=on?'يجري الآن':past?'انتهى':n===1?'غداً':'بعد '+n+' يوماً';
@@ -367,7 +355,7 @@ function card(x){
   <div><h3>${esc(x.t)}</h3><div class="meta">${esc(rng(x))}${x.l?'':' · '+esc(hij(x.S))}</div>
    <div class="tags"><span class="tag">${T[x.ty]}</span>${x.ty==='mine'?'':`<span class="tag">${E[x.em]}</span><span class="tag ${s[1]}">${s[0]}</span>`}<span class="tag">${when}</span></div>
    ${x.p?`<p>${esc(x.p)}</p>`:''}
-   <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${offu(x)?`<a href="${esc(offu(x))}" target="_blank" rel="noopener">المصدر الرسمي</a>`:''}${book(x)}${inv(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div>
+   <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${offu(x)?`<a href="${esc(offu(x))}" target="_blank" rel="noopener">المصدر الرسمي</a>`:''}${book(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div>
   <button class="star" data-id="${esc(x.id)}" aria-pressed="${favs.has(x.id)}" aria-label="مفضلة">★</button></article>`}
 
 const main=document.getElementById('main');

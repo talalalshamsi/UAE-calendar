@@ -200,7 +200,7 @@ dialog input,dialog textarea{font-size:16px;border:1px solid var(--line);border-
 <script>
 {
 const T={hol:'إجازة رسمية',sch:'عطل المدارس',nat:'مناسبة وطنية',rel:'دينية',shop:'تسوق ومهرجانات',cul:'ثقافة وترفيه',spt:'رياضة',exh:'معارض',mine:'مناسباتي'};
-const E={all:'كل الإمارات',fed:'اتحادي',dxb:'دبي',auh:'أبوظبي',shj:'الشارقة'};
+const E={all:'كل الإمارات',fed:'اتحادي',dxb:'دبي',auh:'أبوظبي',ain:'العين',dhf:'الظفرة',shj:'الشارقة'};
 // روابط قابلة للتعديل: ضع رابط العمولة من Platinumlist هنا بعد التسجيل
 const TARAF='https://talalalshamsi.github.io/taraf/?utm_source=uae-calendar';
 const AFF='https://platinumlist.net/aff/?ref=ymu2owq&link=';
@@ -213,9 +213,12 @@ const OFF={
  sch:['https://www.moe.gov.ae/Ar/MediaCenter/News/Pages/MOE-announces-the-academic-calendar-for-the-next-3-years.aspx','وزارة التربية والتعليم: التقويم الأكاديمي'],
  dxb:['https://www.visitdubai.com/ar/festivals-and-events/dubai-events-calendar','دائرة الاقتصاد والسياحة في دبي: جدول الفعاليات'],
  auh:['https://visitabudhabi.ae/en/events','دائرة الثقافة والسياحة أبوظبي: الفعاليات'],
- shj:['https://www.visitsharjah.com/events/','هيئة الشارقة للتطوير التجاري والسياحي: الفعاليات']
+ shj:['https://www.visitsharjah.com/events/','هيئة الشارقة للتطوير التجاري والسياحي: الفعاليات'],
+ ain:['https://www.mediaoffice.abudhabi/en/topic/events-in-al-ain-region/','المكتب الإعلامي لحكومة أبوظبي: فعاليات منطقة العين'],
+ dhf:['https://www.mediaoffice.abudhabi/ar/topic/events-in-al-dhafra-region/','المكتب الإعلامي لحكومة أبوظبي: فعاليات منطقة الظفرة']
 };
 const offk=x=>x.ty==='mine'?null:OFF[x.ty]?x.ty:OFF[x.em]?x.em:null;
+const offu=x=>x.o||(offk(x)?OFF[offk(x)][0]:null);
 const B=[
 {t:'رأس السنة الميلادية',s:'2027-01-01',ty:'hol',em:'fed',st:'c',p:'إجازة رسمية ليوم واحد.'},
 {t:'عطلة الشتاء للمدارس',s:'2026-12-14',e:'2027-01-03',ty:'sch',em:'fed',st:'c',p:'3 أسابيع، والدوام يرجع الاثنين 4 يناير.'},
@@ -266,7 +269,18 @@ const B=[
 {t:'جائزة أبوظبي الكبرى للفورمولا 1',s:'2027-12-10',e:'2027-12-12',ty:'spt',em:'auh',st:'c',p:'ختام الموسم في حلبة مرسى ياس، ولأول مرة مع سباق سبرنت.'},
 {t:'عطلة الشتاء للمدارس',s:'2027-12-13',e:'2028-01-02',ty:'sch',em:'fed',st:'c',p:'الدوام يرجع 3 يناير 2028.'},
 {t:'عطلة عيد الفطر للمدارس',s:'2027-03-08',e:'2027-03-12',ty:'sch',em:'fed',st:'c',p:'للطلاب حسب تقويم وزارة التربية، والدوام يرجع الاثنين 15 مارس.'},
-{t:'عطلة عيد الأضحى للمدارس',s:'2027-05-15',e:'2027-05-18',ty:'sch',em:'fed',st:'c',p:'للطلاب حسب تقويم وزارة التربية، والدوام يرجع الأربعاء 19 مايو.'}
+{t:'عطلة عيد الأضحى للمدارس',s:'2027-05-15',e:'2027-05-18',ty:'sch',em:'fed',st:'c',p:'للطلاب حسب تقويم وزارة التربية، والدوام يرجع الأربعاء 19 مايو.'},
+{t:'مهرجان ليوا الدولي (ليوا 2027)',s:'2026-12-11',e:'2027-01-02',ty:'cul',em:'dhf',st:'c',p:'صحراء ليوا عند تل مرعب، منطقة الظفرة.',o:'https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-liwa-international-festival-2027-liwa-2027-to-take-place-in-al-dhafra-region/'},
+{t:'مهرجان الظفرة (الدورة 20): المرحلة الأخيرة',s:'2026-12-12',e:'2027-01-13',ty:'cul',em:'dhf',st:'c',p:'مزاينة الإبل: أشواط النقديات 12–19 ديسمبر، وأشواط الرموز 3–12 يناير، والختام 13 يناير.',o:'https://www.mediaoffice.abudhabi/en/arts-culture/under-patronage-of-uae-president-20th-al-dhafra-festival-to-begin-october-27/'},
+{t:'مهرجان العين للتراث',s:'2027-01-31',e:'2027-02-09',ty:'cul',em:'ain',st:'e',l:'متوقع آخر يناير وفبراير، يُعلن الموعد',p:'من هيئة أبوظبي للتراث. الدورة الأولى كانت 31 يناير إلى 9 فبراير 2026 في أدنيك العين.'},
+{t:'مهرجان ليوا للرطب (23)',s:'2027-07-14',e:'2027-07-23',ty:'cul',em:'dhf',st:'e',l:'متوقع منتصف يوليو، يُعلن الموعد',p:'مدينة ليوا. دورة 2026 كانت 14–23 يوليو.',o:'https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-mansour-bin-zayed-22nd-liwa-dates-festival-to-take-place-in-al-dhafra-region/'},
+{t:'مهرجان العين للرطب',s:'2027-07-14',e:'2027-08-09',ty:'cul',em:'ain',st:'e',l:'متوقع يوليو وأغسطس، يُعلن الموعد',p:'الدورة الأولى كانت صيف 2026 ضمن موسم الرطب من هيئة أبوظبي للتراث.'},
+{t:'مهرجان الظفرة للتمور (6)',s:'2027-10-16',e:'2027-10-25',ty:'cul',em:'dhf',st:'e',l:'متوقع منتصف أكتوبر، يُعلن الموعد',p:'مدينة زايد. دورة 2026 كانت 16–25 أكتوبر.',o:'https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-5th-al-dhafra-dates-festival-to-take-place-in-al-dhafra-region/'},
+{t:'مهرجان الظفرة (الدورة 21): بداية الموسم',s:'2027-10-27',e:'2027-11-03',ty:'cul',em:'dhf',st:'e',l:'متوقع آخر أكتوبر، يُعلن الموعد',p:'يبدأ عادة بمزاينة سويحان ثم الرزين ومدينة زايد، ويستمر حتى يناير. موسم 2026 بدأ 27 أكتوبر.',o:'https://www.mediaoffice.abudhabi/en/arts-culture/under-patronage-of-uae-president-20th-al-dhafra-festival-to-begin-october-27/'},
+{t:'مهرجان العين للكتاب (18)',s:'2027-11-17',e:'2027-11-23',ty:'exh',em:'ain',st:'e',l:'متوقع نوفمبر، يُعلن الموعد',p:'ساحة العين. دورة 2026 كانت 17–23 نوفمبر.',o:'https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hazza-bin-zayed-abu-dhabi-arabic-language-centre-organises-17th-al-ain-book-festival/'},
+{t:'معرض العين الدولي للصيد والفروسية (3)',s:'2027-11-25',e:'2027-11-29',ty:'exh',em:'ain',st:'e',l:'متوقع آخر نوفمبر، يُعلن الموعد',p:'أدنيك العين. دورة 2026 كانت 25–29 نوفمبر.',o:'https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hazza-bin-zayed-2nd-al-ain-international-hunting-and-equestrian-exhibition-to-take-place/'},
+{t:'مهرجان السلع البحري (7)',s:'2027-12-02',e:'2027-12-07',ty:'cul',em:'dhf',st:'e',l:'متوقع أول ديسمبر، يُعلن الموعد',p:'واجهة مدينة السلع البحرية. دورة 2026 كانت 2–7 ديسمبر.',o:'https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-6th-al-sila-marine-festival-to-take-place-in-al-dhafra-region/'},
+{t:'مهرجان ليوا الدولي (ليوا 2028)',s:'2027-12-11',e:'2027-12-31',ty:'cul',em:'dhf',st:'e',l:'متوقع منتصف ديسمبر، يُعلن الموعد',p:'تل مرعب. نسخة 2027 بدأت 11 ديسمبر 2026.'}
 ];
 const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const W=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -279,7 +293,7 @@ const diff=d=>Math.round((d-today)/DAY);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let hf;try{hf=new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
 const hij=d=>{try{return hf?hf.format(d):''}catch(e){return ''}};
-const ST={c:['مؤكد','c'],x:['متوقع · رؤية الهلال','x'],m:['موعد تقريبي','']};
+const ST={c:['مؤكد','c'],x:['متوقع · رؤية الهلال','x'],m:['موعد تقريبي',''],e:['متوقع · لم يُعلن الموعد','x']};
 const prep=(x,i)=>{x.id=x.id||('e'+i+x.s);x.S=pd(x.s);x.Ee=pd(x.e||x.s);if(x.Ee<x.S)x.Ee=x.S;return x};
 B.forEach(prep);
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch(e){return d}};
@@ -334,14 +348,14 @@ document.getElementById('fav').title='المفضلة';document.getElementById('p
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;st.v=b.dataset.v;
  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));render();window.scrollTo({top:document.querySelector('.tools').offsetTop,behavior:'smooth'})};
 
-const match=x=>(st.ty==='all'||x.ty===st.ty)&&(st.em==='all'||x.em===st.em||(st.em!=='fed'&&['hol','sch','mine'].includes(x.ty)))
+const match=x=>(st.ty==='all'||x.ty===st.ty)&&(st.em==='all'||x.em===st.em||(st.em==='auh'&&['ain','dhf'].includes(x.em))||(st.em!=='fed'&&['hol','sch','mine'].includes(x.ty)))
  &&(!st.fav||favs.has(x.id))&&(!st.q||(x.t+(x.p||'')+T[x.ty]+E[x.em]).includes(st.q));
 
 const gcal=x=>{const f=d=>iso(d).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+f(x.S)+'/'+f(add(x.Ee,1))+'&details='+encodeURIComponent((x.p||'')+' — تقويم الإمارات 2027')};
 const wa=x=>'https://wa.me/?text='+encodeURIComponent(x.t+'\n'+rng(x)+(x.p?'\n'+x.p:''));
 
 const book=x=>{if(x.Ee<today)return '';let s='';
- if(x.pl||(['spt','exh','cul'].includes(x.ty)&&x.st!=='m'))s+=`<a href="${aff(x.pl||PLC[x.em]||PLC.dxb)}" target="_blank" rel="noopener sponsored">التذاكر</a>`;
+ if(x.pl||(PLC[x.em]&&['spt','exh','cul'].includes(x.ty)&&!['m','e'].includes(x.st)))s+=`<a href="${aff(x.pl||PLC[x.em])}" target="_blank" rel="noopener sponsored">التذاكر</a>`;
  if(x.u)s+=`<a href="${esc(x.u)}" target="_blank" rel="noopener">الموقع الرسمي</a>`;return s};
 const INV=/عيد|الاتحاد|رمضان|حق الليلة|يوم الأم|المرأة|الطفل|رأس السنة/;
 const inv=x=>(x.ty==='mine'||INV.test(x.t))&&x.Ee>=today?`<a class="tf" href="${TARAF}" target="_blank" rel="noopener">دعوة رقمية من ترف</a>`:'';
@@ -353,7 +367,7 @@ function card(x){
   <div><h3>${esc(x.t)}</h3><div class="meta">${esc(rng(x))}${x.l?'':' · '+esc(hij(x.S))}</div>
    <div class="tags"><span class="tag">${T[x.ty]}</span>${x.ty==='mine'?'':`<span class="tag">${E[x.em]}</span><span class="tag ${s[1]}">${s[0]}</span>`}<span class="tag">${when}</span></div>
    ${x.p?`<p>${esc(x.p)}</p>`:''}
-   <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${offk(x)?`<a href="${OFF[offk(x)][0]}" target="_blank" rel="noopener">المصدر الرسمي</a>`:''}${book(x)}${inv(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div>
+   <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${offu(x)?`<a href="${esc(offu(x))}" target="_blank" rel="noopener">المصدر الرسمي</a>`:''}${book(x)}${inv(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div>
   <button class="star" data-id="${esc(x.id)}" aria-pressed="${favs.has(x.id)}" aria-label="مفضلة">★</button></article>`}
 
 const main=document.getElementById('main');

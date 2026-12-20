@@ -191,7 +191,7 @@ dialog input,dialog textarea{font-size:16px;border:1px solid var(--line);border-
 <script>
 {
 const T={hol:'إجازة رسمية',sch:'عطل المدارس',nat:'مناسبة وطنية',rel:'دينية',shop:'تسوق ومهرجانات',cul:'ثقافة وترفيه',spt:'رياضة',exh:'معارض',mine:'مناسباتي'};
-const E={all:'كل الإمارات',fed:'اتحادي',dxb:'دبي',auh:'أبوظبي',ain:'العين',dhf:'الظفرة',shj:'الشارقة'};
+const E={all:'كل الإمارات',fed:'اتحادي',dxb:'دبي',auh:'أبوظبي',ain:'العين',dhf:'الظفرة',shj:'الشارقة',rak:'رأس الخيمة'};
 // روابط قابلة للتعديل: ضع رابط العمولة من Platinumlist هنا بعد التسجيل
 const AFF='https://platinumlist.net/aff/?ref=ymu2owq&link=';
 const PLC={dxb:'https://dubai.platinumlist.net/ar/',auh:'https://abu-dhabi.platinumlist.net/ar/',shj:'https://sharjah.platinumlist.net/ar/',fed:'https://dubai.platinumlist.net/ar/'};
@@ -205,7 +205,8 @@ const OFF={
  auh:['https://visitabudhabi.ae/en/events','دائرة الثقافة والسياحة أبوظبي: الفعاليات'],
  shj:['https://www.visitsharjah.com/events/','هيئة الشارقة للتطوير التجاري والسياحي: الفعاليات'],
  ain:['https://www.mediaoffice.abudhabi/en/topic/events-in-al-ain-region/','المكتب الإعلامي لحكومة أبوظبي: فعاليات منطقة العين'],
- dhf:['https://www.mediaoffice.abudhabi/ar/topic/events-in-al-dhafra-region/','المكتب الإعلامي لحكومة أبوظبي: فعاليات منطقة الظفرة']
+ dhf:['https://www.mediaoffice.abudhabi/ar/topic/events-in-al-dhafra-region/','المكتب الإعلامي لحكومة أبوظبي: فعاليات منطقة الظفرة'],
+ rak:['https://visitrasalkhaimah.com/','هيئة رأس الخيمة لتنمية السياحة: الفعاليات']
 };
 const offk=x=>x.ty==='mine'?null:OFF[x.ty]?x.ty:OFF[x.em]?x.em:null;
 const offu=x=>x.o||(offk(x)?OFF[offk(x)][0]:null);
@@ -216,8 +217,8 @@ const B=[
 {t:'مهرجان الشيخ زايد',u:'https://zayedfestival.ae',s:'2026-10-30',e:'2027-03-13',ty:'cul',em:'auh',st:'c',p:'الوثبة: أجنحة عالمية وتراث وعروض.'},
 {t:'القرية العالمية (الموسم 31)',pl:'https://dubai.platinumlist.net/ar/event-tickets/global-village',s:'2026-10-14',e:'2027-05-31',ty:'cul',em:'dxb',st:'m',l:'حتى مايو 2027',p:'أجنحة الدول والمطاعم والعروض. يُعلن يوم الإغلاق لاحقاً.'},
 {t:'ملتقى الشارقة للشعر العربي (23)',s:'2027-01-04',e:'2027-01-10',ty:'cul',em:'shj',st:'c',p:'دائرة الثقافة: الشارقة وخورفكان وكلباء.',o:'https://sdc.gov.ae/ar/media-center/events/4/1/2027/sharjah-arabic-poetry-festival-23'},
-{t:'مهرجان خورفكان المسرحي (12)',s:'2027-01-01',e:'2027-01-31',ty:'cul',em:'shj',st:'m',l:'خلال يناير',p:'يُعلن اليوم لاحقاً.'},
-{t:'مهرجان الشارقة للشعر النبطي (21)',s:'2027-01-20',e:'2027-01-31',ty:'cul',em:'shj',st:'m',l:'آخر يناير',p:'يختتم شهر يناير.'},
+{t:'مهرجان خورفكان المسرحي (12)',s:'2027-01-23',ty:'cul',em:'shj',st:'c',p:'ينطلق 23 يناير في خورفكان.',o:'https://sdc.gov.ae/ar/media-center/events/23/1/2027/khorfakkan-theatre-festival-12'},
+{t:'مهرجان الشارقة للشعر النبطي (21)',s:'2027-01-25',e:'2027-01-31',ty:'cul',em:'shj',st:'c',p:'الذيد وكلباء.',o:'https://sdc.gov.ae/ar/media-center/events/25/1/2027/sharjah-nabati-poetry-festival-21'},
 {t:'حق الليلة',id:'e82027-01-24',s:'2027-01-22',ty:'rel',em:'fed',st:'x',p:'ليلة النصف من شعبان: احتفال تراثي للأطفال مساءً. فعاليات في دبي آخر أسبوع من يناير.'},
 {t:'مهرجان الشارقة للأضواء',s:'2027-01-25',e:'2027-02-07',ty:'cul',em:'shj',st:'e',l:'متوقع يناير–فبراير، يُعلن الموعد',p:'عروض ضوئية على معالم الشارقة. دورة 2026 كانت 3–15 فبراير، وقرية الأضواء حتى 22 فبراير.',o:'https://www.wam.ae/en/article/172ty5p-sharjah-light-festival-2026-concludes-with'},
 {t:'احتفالات رأس السنة الصينية',s:'2027-01-29',e:'2027-02-07',ty:'cul',em:'dxb',st:'c',p:'عروض وفوانيس في مراكز دبي.'},
@@ -255,7 +256,7 @@ const B=[
 {t:'يوم الشهيد',s:'2027-11-30',ty:'nat',em:'fed',st:'c',p:'يوم الوفاء لشهداء الوطن.'},
 {t:'عيد الاتحاد 56',s:'2027-12-02',e:'2027-12-03',ty:'hol',em:'fed',st:'c',p:'يومان، الخميس والجمعة.'},
 {t:'مهرجان دبي للتسوق (الدورة 33)',s:'2027-12-03',e:'2028-01-16',ty:'shop',em:'dxb',st:'m',l:'ديسمبر حتى منتصف يناير، يُعلن الموعد',p:'يبدأ عادة أول ديسمبر ويستمر نحو 45 يوماً.'},
-{t:'جيتكس جلوبال 2027',s:'2027-12-06',e:'2027-12-10',ty:'exh',em:'dxb',st:'m',l:'ديسمبر، يُعلن الموعد',p:'إكسبو سيتي دبي.'},
+{t:'جيتكس جلوبال 2027',u:'https://www.gitex.com',s:'2027-12-06',e:'2027-12-09',ty:'exh',em:'dxb',st:'c',p:'القمة 6 ديسمبر في مركز دبي التجاري العالمي، والمعرض 7–9 ديسمبر في إكسبو سيتي دبي.'},
 {t:'جائزة أبوظبي الكبرى للفورمولا 1',s:'2027-12-10',e:'2027-12-12',ty:'spt',em:'auh',st:'c',p:'ختام الموسم في حلبة مرسى ياس، ولأول مرة مع سباق سبرنت.'},
 {t:'عطلة الشتاء للمدارس',s:'2027-12-13',e:'2028-01-02',ty:'sch',em:'fed',st:'c',p:'الدوام يرجع 3 يناير 2028.'},
 {t:'عطلة عيد الفطر للمدارس',s:'2027-03-08',e:'2027-03-12',ty:'sch',em:'fed',st:'c',p:'للطلاب حسب تقويم وزارة التربية، والدوام يرجع الاثنين 15 مارس.'},
@@ -278,7 +279,26 @@ const B=[
 {t:'جلفود 2027',u:'https://www.gulfood.com',s:'2027-03-15',e:'2027-03-19',ty:'exh',em:'dxb',st:'c',p:'الدورة 32: مركز دبي التجاري العالمي ومركز دبي للمعارض في إكسبو سيتي.'},
 {t:'مهرجان إكسبوجر للتصوير (11)',s:'2027-03-18',e:'2027-03-24',ty:'cul',em:'shj',st:'c',p:'الجادة في الشارقة: معارض تصوير وأفلام وورش.',o:'https://www.wam.ae/en/article/3cx6isxf-sharjah-host-11th-xposure-photography-festival'},
 {t:'معرض أبوظبي الدولي للصيد والفروسية (أديهكس 24)',s:'2027-08-27',e:'2027-09-05',ty:'exh',em:'auh',st:'c',p:'أدنيك أبوظبي.',o:'https://www.zawya.com/en/press-release/events-conferences/the-largest-edition-in-the-history-of-adihex-concluded-with-record-breaking-local-and-international-participation-496960'},
-{t:'أديبك 2027',u:'https://www.adipec.com',s:'2027-11-01',e:'2027-11-04',ty:'exh',em:'auh',st:'m',l:'نوفمبر، يُعلن الموعد',p:'معرض ومؤتمر الطاقة في أدنيك أبوظبي.'}
+{t:'أديبك 2027',u:'https://www.adipec.com',s:'2027-11-01',e:'2027-11-04',ty:'exh',em:'auh',st:'m',l:'نوفمبر، يُعلن الموعد',p:'معرض ومؤتمر الطاقة في أدنيك أبوظبي.'},
+{t:'يوم زايد المؤسس',s:'2027-01-07',ty:'nat',em:'fed',st:'c',p:'مناسبة وطنية جديدة، وهذا أول احتفاء بها. الرقم 7 للإمارات السبع و71 لعام 1971.',o:'https://www.mediaoffice.abudhabi/ar/arts-culture/uae-president-establishes-zayed-the-founder-day-to-be-celebrated-annually-on-7-january/'},
+{t:'يوم البيئة الوطني',s:'2027-02-04',ty:'nat',em:'fed',st:'c',p:'مناسبة سنوية من وزارة التغير المناخي والبيئة، ليست إجازة.'},
+{t:'شهر الإمارات للابتكار',s:'2027-02-01',e:'2027-02-28',ty:'nat',em:'fed',st:'c',p:'فعاليات الابتكار في كل الإمارات طوال فبراير.'},
+{t:'اليوم الإماراتي للتعليم',s:'2027-02-28',ty:'nat',em:'fed',st:'c',p:'ذكرى تخريج أول دفعة معلمين من جامعة الإمارات عام 1982.'},
+{t:'الشهر الوطني للقراءة',s:'2027-03-01',e:'2027-03-31',ty:'nat',em:'fed',st:'c',p:'فعاليات قراءة في المدارس والجهات طوال مارس.'},
+{t:'يوم الطبيب الإماراتي',s:'2027-03-11',ty:'nat',em:'fed',st:'c',p:'مناسبة سنوية لتكريم الأطباء المواطنين.'},
+{t:'يوم عهد الاتحاد',s:'2027-07-18',ty:'nat',em:'fed',st:'c',p:'ذكرى توقيع وثيقة الاتحاد والدستور عام 1971.',o:'https://www.mediaoffice.abudhabi/ar/government-affairs/in-celebration-of-historic-signing-of-declaration-of-the-union-and-uae-constitution-uae-president-announces-18-july-as-union-pledge-day/'},
+{t:'مهرجان أم الإمارات (10)',u:'https://www.motn.ae',s:'2026-12-09',e:'2027-01-03',ty:'cul',em:'auh',st:'c',p:'كورنيش أبوظبي: ألعاب ومطاعم وعروض عائلية.'},
+{t:'بينالي أبوظبي للفن العام (2)',s:'2026-10-23',e:'2027-02-15',ty:'cul',em:'auh',st:'c',p:'أعمال فنية في الأماكن العامة بأبوظبي والعين.',o:'https://www.wam.ae/en/article/c132qw3-dct-abu-dhabi-announces-dates-theme-for-public-art'},
+{t:'ماراثون دبي (26)',u:'https://www.dubaimarathon.org',s:'2027-01-17',ty:'spt',em:'dxb',st:'c',p:'ماراثون وسباق 10 كم وجري 4 كم في جميرا.'},
+{t:'مهرجان رأس الخيمة للفنون (15)',u:'https://www.rakart.ae',s:'2027-01-22',e:'2027-02-14',ty:'cul',em:'rak',st:'c',p:'قرية الجزيرة الحمراء التراثية، دخول مجاني. المعرض الخارجي حتى 31 مارس.'},
+{t:'معرض جواهر الإمارات (العين)',s:'2027-01-27',e:'2027-01-31',ty:'exh',em:'ain',st:'c',p:'أدنيك العين: مجوهرات وأحجار كريمة وساعات.',o:'https://www.wam.ae/en/article/c3bg9wg-expo-centre-sharjah-adnec-stage-jewels-emirates'},
+{t:'طواف الإمارات للسيدات',s:'2027-02-03',e:'2027-02-06',ty:'spt',em:'auh',st:'c',p:'سباق دراجات دولي، الدورة الخامسة.',o:'https://www.wam.ae/en/article/c26dctq-abu-dhabi-sports-council-announces-dates-for-2027'},
+{t:'طواف الإمارات للرجال',s:'2027-02-15',e:'2027-02-21',ty:'spt',em:'auh',st:'c',p:'سباق دراجات دولي بسبع مراحل، الدورة التاسعة.',o:'https://www.wam.ae/en/article/c26dctq-abu-dhabi-sports-council-announces-dates-for-2027'},
+{t:'أيام الشارقة المسرحية (36)',s:'2027-03-17',e:'2027-03-24',ty:'cul',em:'shj',st:'c',p:'قصر الثقافة: عروض الفرق المسرحية الإماراتية.'},
+{t:'آرت دبي 2027',u:'https://artdubai.ae',s:'2027-04-09',e:'2027-04-11',ty:'cul',em:'dxb',st:'c',p:'مدينة جميرا، وأيام المعاينة الخاصة 7–8 أبريل.',o:'https://www.wam.ae/en/article/c3s4eqz-art-dubai-unveils-line-up-for-2027-edition'},
+{t:'سوق السفر العربي 2027',s:'2027-05-03',e:'2027-05-06',ty:'exh',em:'dxb',st:'c',p:'مركز دبي التجاري العالمي.'},
+{t:'نهائيات اليوروليغ لكرة السلة',s:'2027-05-28',e:'2027-05-30',ty:'spt',em:'auh',st:'c',p:'الاتحاد أرينا: نصف النهائي 28 مايو والنهائي 30 مايو.',o:'https://www.mediaoffice.abudhabi/en/sport/euroleague-final-four-to-return-to-abu-dhabi-in-2027-and-2029-bringing-leading-european-club-basketball-to-the-emirate/'},
+{t:'معرض جواهر الإمارات (أبوظبي)',s:'2027-11-10',e:'2027-11-14',ty:'exh',em:'auh',st:'c',p:'أول دورة في أدنيك أبوظبي.',o:'https://www.wam.ae/en/article/c3bg9wg-expo-centre-sharjah-adnec-stage-jewels-emirates'}
 ];
 const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const W=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];

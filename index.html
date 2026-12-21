@@ -148,6 +148,7 @@ main{padding:6px 0 30px;min-height:60vh}
 
 .dots i.cul{background:#7a4fd6}.dots i.shop{background:#e07b00}.dots i.spt{background:#0a7d6e}.dots i.exh{background:#2a5bd7}.dots i.nat,.dots i.rel{background:var(--red)}.dots i.mine{background:var(--ink)}
 .hij{font-size:13px;color:var(--mute);margin-top:4px}
+.dc .hd{font-size:10px;line-height:1;color:var(--mute);font-weight:400;white-space:nowrap;overflow:hidden;max-width:100%}.dc .hd.h1{color:var(--red);font-weight:700}
 #dayl h3{font-size:20px;margin:18px 0 0}
 </style>
 
@@ -224,6 +225,10 @@ const B=[
 {t:'احتفالات رأس السنة الصينية',s:'2027-01-29',e:'2027-02-07',ty:'cul',em:'dxb',st:'c',p:'عروض وفوانيس في مراكز دبي.'},
 {t:'مبادلة أبوظبي المفتوحة للتنس',u:'https://www.mubadalaabudhabiopen.com',s:'2027-01-30',e:'2027-02-06',ty:'spt',em:'auh',st:'c',p:'الدورة الخامسة، مدينة زايد الرياضية.'},
 {t:'بداية شهر رمضان',s:'2027-02-08',ty:'rel',em:'fed',st:'x',p:'متوقع فلكياً.'},
+{t:'الإسراء والمعراج',id:'isra1448',s:'2027-01-05',ty:'rel',em:'fed',st:'x',p:'27 رجب 1448. الليلة مساء الاثنين 4 يناير. ليست إجازة رسمية.'},
+{t:'ليلة القدر (ليلة 27 رمضان)',id:'qadr1448',s:'2027-03-05',ty:'rel',em:'fed',st:'x',p:'مساء الجمعة، ليلة 27 رمضان المشهورة. موعدها غير مقطوع به، وتُتحرّى في الليالي الوتر من العشر الأواخر.'},
+{t:'العشر الأوائل من ذي الحجة',id:'dhul10-1448',s:'2027-05-07',e:'2027-05-16',ty:'rel',em:'fed',st:'x',p:'من 1 ذي الحجة حتى يوم عيد الأضحى. يوم عرفة 9 ذي الحجة.'},
+{t:'الإسراء والمعراج',id:'isra1449',s:'2027-12-25',ty:'rel',em:'fed',st:'x',p:'27 رجب 1449. الليلة مساء الجمعة 24 ديسمبر. ليست إجازة رسمية.'},
 {t:'موسم الولفة (رمضان والعيد)',pl:'https://dubai.platinumlist.net/ar/ramadan',s:'2027-02-08',e:'2027-03-14',ty:'shop',em:'dxb',st:'c',p:'أسواق وفعاليات رمضانية وعروض العيد في دبي.'},
 {t:'بطولة دبي للتنس',u:'https://www.dubaidutyfreetennischampionships.com',s:'2027-02-14',e:'2027-02-27',ty:'spt',em:'dxb',st:'c',p:'أسبوع للسيدات ثم أسبوع للرجال، ملعب دبي ديوتي فري.'},
 {t:'يوم زايد للعمل الإنساني',s:'2027-02-26',ty:'nat',em:'fed',st:'x',p:'19 رمضان.'},
@@ -309,8 +314,15 @@ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const t0=new Date();const today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
 const diff=d=>Math.round((d-today)/DAY);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let hf;try{hf=new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
-const hij=d=>{try{return hf?hf.format(d):''}catch(e){return ''}};
+// بدايات الأشهر الهجرية: [أول يوم ميلادي، رقم الشهر، السنة]. عدّل السطر إذا أعلنت الإمارات بداية الشهر بيوم مختلف
+const HN=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const HM=[['2026-11-11',6,1448],['2026-12-10',7,1448],['2027-01-09',8,1448],['2027-02-08',9,1448],['2027-03-09',10,1448],['2027-04-08',11,1448],['2027-05-07',12,1448],
+ ['2027-06-06',1,1449],['2027-07-05',2,1449],['2027-08-03',3,1449],['2027-09-02',4,1449],['2027-10-01',5,1449],['2027-10-31',6,1449],['2027-11-29',7,1449],['2027-12-29',8,1449],['2028-01-28',9,1449],['2028-02-26',10,1449]]
+ .map(([g,m,y])=>({g:pd(g),m,y}));
+let hf;try{hf=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'})}catch(e){}
+const hp=d=>{for(let i=HM.length-2;i>=0;i--)if(d>=HM[i].g){if(d>=HM[i+1].g)break;return{d:Math.round((d-HM[i].g)/DAY)+1,m:HM[i].m,y:HM[i].y}}
+ try{const o=Object.fromEntries(hf.formatToParts(d).map(x=>[x.type,x.value]));return{d:+o.day,m:+o.month,y:parseInt(o.year)}}catch(e){return null}};
+const hij=d=>{const h=hp(d);return h?h.d+' '+HN[h.m-1]+' '+h.y+' هـ':''};
 const ST={c:['مؤكد','c'],x:['متوقع · رؤية الهلال','x'],m:['موعد تقريبي',''],e:['متوقع · لم يُعلن الموعد','x']};
 const prep=(x,i)=>{x.id=x.id||('e'+i+x.s);x.S=pd(x.s);x.Ee=pd(x.e||x.s);if(x.Ee<x.S)x.Ee=x.S;return x};
 B.forEach(prep);
@@ -405,12 +417,12 @@ function renderMonth(){
  const y=st.cm.getFullYear(),m=st.cm.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
  const ev=all().filter(match),lead=(first.getDay()+6)%7;
  const on=d=>ev.filter(x=>x.S<=d&&x.Ee>=d);
- let h=`<div class="cal"><div class="calh"><button class="nav" data-n="-1" aria-label="الشهر السابق">→</button><div style="text-align:center"><h2>${M[m]} ${y}</h2><div class="hij">${esc(hij(first)).replace(/^\d+\s/,'')}</div></div><button class="nav" data-n="1" aria-label="الشهر التالي">←</button></div><div class="grid">`;
+ let h=`<div class="cal"><div class="calh"><button class="nav" data-n="-1" aria-label="الشهر السابق">→</button><div style="text-align:center"><h2>${M[m]} ${y}</h2><div class="hij">${(()=>{const a=hp(first),b=hp(new Date(y,m,days));if(!a||!b)return '';return esc(HN[a.m-1]+(a.y!==b.y?' '+a.y:'')+(a.m!==b.m||a.y!==b.y?' – '+HN[b.m-1]:'')+' '+b.y+' هـ')})()}</div></div><button class="nav" data-n="1" aria-label="الشهر التالي">←</button></div><div class="grid">`;
  h+=['ن','ث','ر','خ','ج','س','ح'].map(w=>`<div class="wd">${w}</div>`).join('');
  for(let i=0;i<lead;i++)h+='<div class="dc o"></div>';
  for(let i=1;i<=days;i++){const d=new Date(y,m,i),es=on(d),dw=d.getDay();
   const c=['dc',dw===0||dw===6?'we':'',es.some(x=>x.ty==='hol')?'h':'',es.some(x=>x.ty==='sch'&&+x.S!==+x.Ee)?'sc':'',+d===+today?'t':'',st.sel&&+d===+st.sel?'sel':''].join(' ');
-  h+=`<button class="${c}" data-d="${iso(d)}" aria-label="${i} ${M[m]}، ${es.length} مناسبة">${i}<span class="dots">${es.filter(x=>x.ty!=='hol'&&x.ty!=='sch'&&x.st!=='m'&&x.Ee-x.S<14*DAY).slice(0,4).map(x=>`<i class="${x.ty}"></i>`).join('')}</span></button>`}
+  h+=`<button class="${c}" data-d="${iso(d)}" aria-label="${i} ${M[m]}، ${esc(hij(d))}، ${es.length} مناسبة">${i}${(()=>{const h=hp(d);return h?`<small class="hd${h.d===1?' h1':''}">${h.d===1?HN[h.m-1]:h.d}</small>`:''})()}<span class="dots">${es.filter(x=>x.ty!=='hol'&&x.ty!=='sch'&&x.st!=='m'&&x.Ee-x.S<14*DAY).slice(0,4).map(x=>`<i class="${x.ty}"></i>`).join('')}</span></button>`}
  h+='</div></div><div id="dayl"></div>';main.innerHTML=h;
  const s=st.sel&&st.sel.getMonth()===m&&st.sel.getFullYear()===y?st.sel:null;
  const box=document.getElementById('dayl');

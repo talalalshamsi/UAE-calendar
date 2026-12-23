@@ -12,8 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAADFBMVEX///8pHx20FC2zEisgfzYkAAAB+UlEQVR42u2ZO3LCMBCGfwuSgTEzpku6UNPADeIjpMhQcxTnBjkCNU2u4FMwlJSUpAjDZIg3hfEDS1pZkwcUq4o1H8uPdrVaiYDgMRSEFlpooYW+Svq9y5kIzqt9AGJMXUnMmlQfRyCym0QSS33UgzUDAftZbXaB/QzjxOR7ZXG4MipJbN9v8r23ql0b6I2Vzn48g4kdSjQ6Y1xu/jXyawY6/IaSABjaTc13fL5sG2aTHgac2aRvnjlT6rfQf0CX+86OYTqy7wgt9EXp8XLZfhW/EdEWwKT+1LaKwycAd4mX7rkXfe9F33rR1Z6642l6CVKmDzqfwXABhERJ8V7CzuDXHDgUHb1qU2MVUVq49KixPZB7TrKqI87cdPlohGOrjM11D6v2q0V+J83gmOi+PTrK1O7nU6FiLNz0FJ8eOyDR5hSTzL0DhjgJ6LXxPSlcRnR0+34tZOvB0X+lirGFJTg63S9kG4Kj6y5lo0hcTncpWxXpwiipZLeJTrUow1JSpaRJV7JNtLLJRteQLsoqe+TO2D7wQHlaGYLDrB1TcOx0bDhDKqacps46mBsbQBF59IN9kNcOmPHneQAfgf5KuoLL0wMGGvyrkg4DTfV7ttRdc1qddzqGz9kPU5HBd9RCdu1+MHXKpvptogV+rIhA/sUSWmihhb4S+htfQqBS+xb7FAAAAABJRU5ErkJggg==">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fcfaf6,#141110);--card:light-dark(#fff,#1f1a17);--ink:light-dark(#1b1613,#f3ece4);--mute:light-dark(#6b625a,#a99e93);--line:light-dark(#e8e0d5,#342c26);--red:light-dark(#b0303f,#e0727c);--soft:light-dark(#fbefe9,#2a1c1d);--gold:light-dark(#d9a93a,#c99a33);--sand:light-dark(#f4ede3,#26201b);--deep:#1b1613}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -146,9 +145,15 @@ main{padding:6px 0 30px;min-height:60vh}
 .dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--mute)}
 
-.dots i.cul{background:#7a4fd6}.dots i.shop{background:#e07b00}.dots i.spt{background:#0a7d6e}.dots i.exh{background:#2a5bd7}.dots i.nat,.dots i.rel{background:var(--red)}.dots i.mine{background:var(--ink)}
+:is(.dots,.mleg) i.cul{background:#7a4fd6}:is(.dots,.mleg) i.shop{background:#e07b00}:is(.dots,.mleg) i.spt{background:#0a7d6e}:is(.dots,.mleg) i.exh{background:#2a5bd7}:is(.dots,.mleg) i.nat,.dots i.rel{background:var(--red)}:is(.dots,.mleg) i.mine{background:var(--ink)}
 .hij{font-size:13px;color:var(--mute);margin-top:4px}
-.dc .hd{font-size:10px;line-height:1;color:var(--mute);font-weight:400;white-space:nowrap;overflow:hidden;max-width:100%}.dc .hd.h1{color:var(--red);font-weight:700}
+.dc .hd{font-size:10px;line-height:1;color:var(--mute);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.nav:disabled{opacity:.35;cursor:default}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin-top:10px}
+.mleg span{display:inline-flex;align-items:center;gap:5px}
+.mleg i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.mleg .lh::before{content:"";width:14px;height:12px;border-radius:4px;background:var(--soft);border:1px solid var(--red)}
+.mleg .ls::before{content:"";width:14px;height:12px;border-radius:4px;background:var(--card);box-shadow:inset 0 -3px 0 var(--gold)}.dc .hd.h1{color:var(--red);font-weight:700}
 #dayl h3{font-size:20px;margin:18px 0 0}
 </style>
 
@@ -195,7 +200,6 @@ const T={hol:'إجازة رسمية',sch:'عطل المدارس',nat:'مناسب
 const E={all:'كل الإمارات',fed:'اتحادي',dxb:'دبي',auh:'أبوظبي',ain:'العين',dhf:'الظفرة',shj:'الشارقة',rak:'رأس الخيمة'};
 // روابط قابلة للتعديل: ضع رابط العمولة من Platinumlist هنا بعد التسجيل
 const AFF='https://platinumlist.net/aff/?ref=ymu2owq&link=';
-const PLC={dxb:'https://dubai.platinumlist.net/ar/',auh:'https://abu-dhabi.platinumlist.net/ar/',shj:'https://sharjah.platinumlist.net/ar/',fed:'https://dubai.platinumlist.net/ar/'};
 const aff=u=>AFF+encodeURIComponent(u);
 // المصادر الرسمية الحكومية للتأكد من المواعيد
 const OFF={
@@ -214,50 +218,50 @@ const offu=x=>x.o||(offk(x)?OFF[offk(x)][0]:null);
 const B=[
 {id:'e02027-01-01',t:'رأس السنة الميلادية',s:'2027-01-01',ty:'hol',em:'fed',st:'c',p:'إجازة رسمية ليوم واحد.'},
 {id:'e12026-12-14',t:'عطلة الشتاء للمدارس',s:'2026-12-14',e:'2027-01-03',ty:'sch',em:'fed',st:'c',p:'3 أسابيع، والدوام يرجع الاثنين 4 يناير.'},
-{id:'e22026-12-04',t:'مهرجان دبي للتسوق (الدورة 32)',s:'2026-12-04',e:'2027-01-17',ty:'shop',em:'dxb',st:'c',p:'عروض وسحوبات وحفلات وألعاب نارية في أنحاء دبي.'},
-{id:'e32026-10-30',t:'مهرجان الشيخ زايد',u:'https://zayedfestival.ae',s:'2026-10-30',e:'2027-03-13',ty:'cul',em:'auh',st:'c',p:'الوثبة: أجنحة عالمية وتراث وعروض.',o:'https://zayedfestival.ae/en/plan-your-visit'},
+{id:'e22026-12-04',t:'مهرجان دبي للتسوق (الدورة 32)',s:'2026-12-04',e:'2027-01-17',ty:'shop',em:'dxb',st:'c',p:'عروض وسحوبات وحفلات وألعاب نارية في أنحاء دبي.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
+{id:'e32026-10-30',t:'مهرجان الشيخ زايد',u:'https://zayedfestival.ae',s:'2026-10-30',e:'2027-03-14',ty:'cul',em:'auh',st:'c',p:'الوثبة: أجنحة عالمية وتراث وعروض.',o:'https://zayedfestival.ae/en/plan-your-visit'},
 {id:'e42026-10-14',t:'القرية العالمية (الموسم 31)',pl:'https://dubai.platinumlist.net/ar/event-tickets/global-village',s:'2026-10-14',e:'2027-05-31',ty:'cul',em:'dxb',st:'m',l:'حتى مايو 2027',p:'أجنحة الدول والمطاعم والعروض. يُعلن يوم الإغلاق لاحقاً.'},
 {id:'e52027-01-04',t:'ملتقى الشارقة للشعر العربي (23)',s:'2027-01-04',e:'2027-01-10',ty:'cul',em:'shj',st:'c',p:'دائرة الثقافة: الشارقة وخورفكان وكلباء.',o:'https://sdc.gov.ae/ar/media-center/events/4/1/2027/sharjah-arabic-poetry-festival-23'},
 {id:'e62027-01-23',t:'مهرجان خورفكان المسرحي (12)',s:'2027-01-23',ty:'cul',em:'shj',st:'c',p:'ينطلق 23 يناير في خورفكان.',o:'https://sdc.gov.ae/ar/media-center/events/23/1/2027/khorfakkan-theatre-festival-12'},
 {id:'e72027-01-25',t:'مهرجان الشارقة للشعر النبطي (21)',s:'2027-01-25',e:'2027-01-31',ty:'cul',em:'shj',st:'c',p:'الذيد وكلباء.',o:'https://sdc.gov.ae/ar/media-center/events/25/1/2027/sharjah-nabati-poetry-festival-21'},
 {t:'حق الليلة',id:'e82027-01-24',s:'2027-01-22',ty:'rel',em:'fed',st:'x',p:'ليلة النصف من شعبان: احتفال تراثي للأطفال مساءً. فعاليات في دبي آخر أسبوع من يناير.'},
 {id:'e92027-01-25',t:'مهرجان الشارقة للأضواء',s:'2027-01-25',e:'2027-02-07',ty:'cul',em:'shj',st:'e',l:'متوقع يناير–فبراير، يُعلن الموعد',p:'عروض ضوئية على معالم الشارقة. دورة 2026 كانت 3–15 فبراير، وقرية الأضواء حتى 22 فبراير.',o:'https://www.wam.ae/en/article/172ty5p-sharjah-light-festival-2026-concludes-with'},
-{id:'e102027-01-29',t:'احتفالات رأس السنة الصينية',s:'2027-01-29',e:'2027-02-07',ty:'cul',em:'dxb',st:'c',p:'عروض وفوانيس في مراكز دبي.'},
+{id:'e102027-01-29',t:'احتفالات رأس السنة الصينية',s:'2027-01-29',e:'2027-02-07',ty:'cul',em:'dxb',st:'c',p:'عروض وفوانيس في مراكز دبي.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
 {id:'e112027-01-30',t:'مبادلة أبوظبي المفتوحة للتنس',u:'https://www.mubadalaabudhabiopen.com',s:'2027-01-30',e:'2027-02-06',ty:'spt',em:'auh',st:'c',p:'الدورة الخامسة، مدينة زايد الرياضية.'},
 {id:'e122027-02-08',t:'بداية شهر رمضان',s:'2027-02-08',ty:'rel',em:'fed',st:'x',p:'متوقع فلكياً، وقد يتأخر يوماً حسب رؤية الهلال.'},
 {t:'الإسراء والمعراج 1448',id:'isra1448',s:'2027-01-05',ty:'rel',em:'fed',st:'x',p:'27 رجب 1448. الليلة مساء الاثنين 4 يناير. ليست إجازة رسمية.'},
 {t:'ليلة القدر (ليلة 27 رمضان)',id:'qadr1448',s:'2027-03-05',ty:'rel',em:'fed',st:'x',p:'مساء الجمعة، ليلة 27 رمضان المشهورة. موعدها غير مقطوع به، وتُتحرّى في الليالي الوتر من العشر الأواخر.'},
-{t:'العشر الأوائل من ذي الحجة',id:'dhul10-1448',s:'2027-05-07',e:'2027-05-16',ty:'rel',em:'fed',st:'x',p:'من 1 ذي الحجة حتى يوم عيد الأضحى. يوم عرفة 9 ذي الحجة.'},
+{t:'العشر الأوائل من ذي الحجة',id:'dhul10-1448',s:'2027-05-08',e:'2027-05-17',ty:'rel',em:'fed',st:'x',p:'من 1 ذي الحجة حتى يوم عيد الأضحى. يوم عرفة 9 ذي الحجة. قد تبدأ قبل يوم إذا ثبتت الرؤية مساء 6 مايو.'},
 {t:'الإسراء والمعراج 1449',id:'isra1449',s:'2027-12-25',ty:'rel',em:'fed',st:'x',p:'27 رجب 1449. الليلة مساء الجمعة 24 ديسمبر. ليست إجازة رسمية.'},
-{id:'e132027-02-08',t:'موسم الولفة (رمضان والعيد)',pl:'https://dubai.platinumlist.net/ar/ramadan',s:'2027-02-08',e:'2027-03-14',ty:'shop',em:'dxb',st:'c',p:'أسواق وفعاليات رمضانية وعروض العيد في دبي.'},
+{id:'e132027-02-08',t:'موسم الولفة (رمضان والعيد)',pl:'https://dubai.platinumlist.net/ar/ramadan',s:'2027-02-08',e:'2027-03-14',ty:'shop',em:'dxb',st:'c',p:'أسواق وفعاليات رمضانية وعروض العيد في دبي.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
 {id:'e142027-02-14',t:'بطولة دبي للتنس',u:'https://www.dubaidutyfreetennischampionships.com',s:'2027-02-14',e:'2027-02-27',ty:'spt',em:'dxb',st:'c',p:'أسبوع للسيدات ثم أسبوع للرجال، ملعب دبي ديوتي فري.'},
 {id:'e152027-02-26',t:'يوم زايد للعمل الإنساني',s:'2027-02-26',ty:'nat',em:'fed',st:'x',p:'19 رمضان.'},
-{id:'e162027-03-09',t:'عيد الفطر',s:'2027-03-09',e:'2027-03-11',ty:'hol',em:'fed',st:'x',p:'إجازة 3 أيام (9–11 مارس). إذا اكتمل رمضان 30 يوماً يكون العيد 10 مارس وتمتد الإجازة حتى 12 مارس.'},
+{id:'e162027-03-09',t:'عيد الفطر',s:'2027-03-09',e:'2027-03-12',ty:'hol',em:'fed',st:'x',p:'العيد متوقع الأربعاء 10 مارس، لأن رؤية الهلال مساء 8 مارس مستحيلة فلكياً، فيكتمل رمضان 30 يوماً. الإجازة 4 أيام (9–12 مارس) تشمل يوم 30 رمضان. إذا ثبتت الرؤية مساء 8 مارس يكون العيد 9 مارس والإجازة 3 أيام (9–11 مارس).'},
 {id:'e172027-03-15',t:'يوم الطفل الإماراتي',s:'2027-03-15',ty:'nat',em:'fed',st:'c',p:'مناسبة سنوية.'},
 {id:'e182027-03-21',t:'يوم الأم',s:'2027-03-21',ty:'nat',em:'fed',st:'c',p:'مناسبة سنوية، ليست إجازة.'},
 {id:'e192027-03-27',t:'كأس دبي العالمي للخيول (31)',u:'https://dubairacingclub.com',s:'2027-03-27',ty:'spt',em:'dxb',st:'c',p:'ميدان، أغلى أمسية سباقات في العالم.'},
 {id:'e202027-04-05',t:'عطلة الربيع للمدارس',s:'2027-04-05',e:'2027-04-11',ty:'sch',em:'fed',st:'c',p:'أسبوع واحد، والدوام يرجع 12 أبريل.'},
-{id:'e212027-04-09',t:'مهرجان دبي للرياضات الإلكترونية والألعاب',s:'2027-04-09',e:'2027-04-25',ty:'cul',em:'dxb',st:'c',p:'الدورة السادسة: بطولات وتجارب ألعاب.'},
-{id:'e222027-04-23',t:'GameExpo',s:'2027-04-23',e:'2027-04-25',ty:'exh',em:'dxb',st:'c',p:'مركز دبي التجاري العالمي.'},
-{id:'e232027-05-13',t:'احتفالات عيد الأضحى في دبي',s:'2027-05-13',e:'2027-05-23',ty:'shop',em:'dxb',st:'c',p:'عروض وفعاليات عائلية.'},
-{id:'e242027-05-15',t:'يوم عرفة',s:'2027-05-15',ty:'hol',em:'fed',st:'x',p:'إجازة رسمية ليوم واحد.'+' قد يتأخر يوماً حسب رؤية الهلال.'},
-{id:'e252027-05-16',t:'عيد الأضحى',s:'2027-05-16',e:'2027-05-18',ty:'hol',em:'fed',st:'x',p:'3 أيام. قد يتأخر يوماً حسب رؤية الهلال.'},
+{id:'e212027-04-09',t:'مهرجان دبي للرياضات الإلكترونية والألعاب',s:'2027-04-09',e:'2027-04-25',ty:'cul',em:'dxb',st:'c',p:'الدورة السادسة: بطولات وتجارب ألعاب.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
+{id:'e222027-04-23',t:'GameExpo',s:'2027-04-23',e:'2027-04-25',ty:'exh',em:'dxb',st:'c',p:'مركز دبي التجاري العالمي.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
+{id:'e232027-05-13',t:'احتفالات عيد الأضحى في دبي',s:'2027-05-13',e:'2027-05-23',ty:'shop',em:'dxb',st:'c',p:'عروض وفعاليات عائلية.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
+{id:'e242027-05-15',t:'يوم عرفة',s:'2027-05-16',ty:'hol',em:'fed',st:'x',p:'إجازة رسمية ليوم واحد. متوقع الأحد 16 مايو، لأن رؤية هلال ذي الحجة مساء 6 مايو مستحيلة فلكياً. يكون السبت 15 مايو إذا ثبتت الرؤية مساء 6 مايو.'},
+{id:'e252027-05-16',t:'عيد الأضحى',s:'2027-05-17',e:'2027-05-19',ty:'hol',em:'fed',st:'x',p:'3 أيام، متوقع من الاثنين 17 مايو. يكون من الأحد 16 مايو إذا ثبتت رؤية هلال ذي الحجة مساء 6 مايو.'},
 {id:'e262027-06-06',t:'رأس السنة الهجرية 1449',s:'2027-06-06',ty:'hol',em:'fed',st:'x',p:'يصادف الأحد، وموعد الإجازة الرسمي لم يُعلن بعد. قد يتأخر يوماً حسب رؤية الهلال.'},
-{id:'e272027-07-01',t:'مفاجآت صيف دبي',s:'2027-07-01',e:'2027-08-29',ty:'shop',em:'dxb',st:'c',p:'تخفيضات الصيف وفعاليات داخلية للعائلة.'},
+{id:'e272027-07-01',t:'مفاجآت صيف دبي',s:'2027-07-01',e:'2027-08-29',ty:'shop',em:'dxb',st:'c',p:'تخفيضات الصيف وفعاليات داخلية للعائلة.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
 {id:'e282027-07-02',t:'آخر يوم دراسي',s:'2027-07-02',ty:'sch',em:'fed',st:'c',p:'بداية العطلة الصيفية.'},
-{id:'e292027-08-02',t:'حملة العودة إلى المدارس',s:'2027-08-02',e:'2027-08-29',ty:'shop',em:'dxb',st:'c',p:'عروض المستلزمات المدرسية.'},
-{id:'e302027-08-14',t:'المولد النبوي الشريف',s:'2027-08-14',ty:'hol',em:'fed',st:'x',p:'يصادف السبت، وموعد الإجازة الرسمي لم يُعلن بعد. قد يتأخر يوماً حسب رؤية الهلال.'},
+{id:'e292027-08-02',t:'حملة العودة إلى المدارس',s:'2027-08-02',e:'2027-08-29',ty:'shop',em:'dxb',st:'c',p:'عروض المستلزمات المدرسية.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
+{id:'e302027-08-14',t:'المولد النبوي الشريف',s:'2027-08-15',ty:'hol',em:'fed',st:'x',p:'متوقع الأحد 15 أغسطس، لأن رؤية هلال ربيع الأول مساء 2 أغسطس مستحيلة فلكياً. يكون السبت 14 أغسطس إذا ثبتت الرؤية. موعد الإجازة الرسمي لم يُعلن بعد.'},
 {id:'e312027-08-28',t:'يوم المرأة الإماراتية',s:'2027-08-28',ty:'nat',em:'fed',st:'c',p:'مناسبة سنوية.'},
 {id:'e322027-08-30',t:'بداية العام الدراسي 2027-2028',s:'2027-08-30',ty:'sch',em:'fed',st:'c',p:'أول يوم دوام للطلاب.'},
-{id:'e332027-09-30',t:'دبي K-Fest',s:'2027-09-30',e:'2027-10-10',ty:'cul',em:'dxb',st:'c',p:'الثقافة الكورية: موسيقى وطعام وموضة.'},
-{id:'e342027-10-07',t:'مهرجان دبي للمنزل',s:'2027-10-07',e:'2027-10-24',ty:'shop',em:'dxb',st:'c',p:'عروض الأثاث والديكور.'},
+{id:'e332027-09-30',t:'دبي K-Fest',s:'2027-09-30',e:'2027-10-10',ty:'cul',em:'dxb',st:'c',p:'الثقافة الكورية: موسيقى وطعام وموضة.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
+{id:'e342027-10-07',t:'مهرجان دبي للمنزل',s:'2027-10-07',e:'2027-10-24',ty:'shop',em:'dxb',st:'c',p:'عروض الأثاث والديكور.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
 {id:'e352027-10-11',t:'إجازة منتصف الفصل الأول',s:'2027-10-11',e:'2027-10-17',ty:'sch',em:'fed',st:'c',p:'الدوام يرجع 18 أكتوبر.'},
-{id:'e362027-10-21',t:'مهرجان الأضواء (ديوالي)',s:'2027-10-21',e:'2027-10-31',ty:'cul',em:'dxb',st:'c',p:'إضاءات وألعاب نارية وأسواق.'},
-{id:'e372027-10-30',t:'تحدي دبي للياقة (11)',s:'2027-10-30',e:'2027-11-28',ty:'spt',em:'dxb',st:'c',p:'30 دقيقة رياضة يومياً لمدة 30 يوماً.'},
+{id:'e362027-10-21',t:'مهرجان الأضواء (ديوالي)',s:'2027-10-21',e:'2027-10-31',ty:'cul',em:'dxb',st:'c',p:'إضاءات وألعاب نارية وأسواق.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
+{id:'e372027-10-30',t:'تحدي دبي للياقة (11)',s:'2027-10-30',e:'2027-11-28',ty:'spt',em:'dxb',st:'c',p:'30 دقيقة رياضة يومياً لمدة 30 يوماً.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
 {id:'e382027-11-01',t:'معرض الشارقة الدولي للكتاب',s:'2027-11-01',e:'2027-11-15',ty:'exh',em:'shj',st:'m',l:'نوفمبر، يُعلن الموعد',p:'الدورة 46، وأول دورة في مركز المعارض والمؤتمرات الجديد في الشارقة بدل إكسبو الشارقة.'},
 {id:'e392027-11-03',t:'يوم العلم',s:'2027-11-03',ty:'nat',em:'fed',st:'c',p:'رفع العلم في الجهات والمدارس.'},
 {id:'e402027-11-15',t:'معرض دبي للطيران (20)',u:'https://www.dubaiairshow.aero',s:'2027-11-15',e:'2027-11-19',ty:'exh',em:'dxb',st:'c',p:'دبي وورلد سنترال، عروض جوية.'},
-{id:'e412027-11-29',t:'احتفالات عيد الاتحاد في دبي',s:'2027-11-29',e:'2027-12-03',ty:'nat',em:'dxb',st:'c',p:'فعاليات ثقافية وعروض تسوق.'},
+{id:'e412027-11-29',t:'احتفالات عيد الاتحاد في دبي',s:'2027-11-29',e:'2027-12-03',ty:'nat',em:'dxb',st:'c',p:'فعاليات ثقافية وعروض تسوق.',o:'https://www.wam.ae/en/article/c3kz7md-dubai-unveils-its-2027-retail-calendar'},
 {id:'e422027-11-30',t:'يوم الشهيد',s:'2027-11-30',ty:'nat',em:'fed',st:'c',p:'يوم الوفاء لشهداء الوطن.'},
 {id:'e432027-12-02',t:'عيد الاتحاد 56',s:'2027-12-02',e:'2027-12-03',ty:'hol',em:'fed',st:'c',p:'يومان، الخميس والجمعة.'},
 {id:'e442027-12-03',t:'مهرجان دبي للتسوق (الدورة 33)',s:'2027-12-03',e:'2028-01-16',ty:'shop',em:'dxb',st:'m',l:'ديسمبر حتى منتصف يناير، يُعلن الموعد',p:'يبدأ عادة أول ديسمبر ويستمر نحو 45 يوماً.'},
@@ -265,7 +269,7 @@ const B=[
 {id:'e462027-12-10',t:'جائزة أبوظبي الكبرى للفورمولا 1',s:'2027-12-10',e:'2027-12-12',ty:'spt',em:'auh',st:'c',p:'ختام الموسم في حلبة مرسى ياس، ولأول مرة مع سباق سبرنت.'},
 {id:'e472027-12-13',t:'عطلة الشتاء للمدارس',s:'2027-12-13',e:'2028-01-02',ty:'sch',em:'fed',st:'c',p:'الدوام يرجع 3 يناير 2028.'},
 {id:'e482027-03-08',t:'عطلة عيد الفطر للمدارس',s:'2027-03-08',e:'2027-03-12',ty:'sch',em:'fed',st:'c',p:'للطلاب حسب تقويم وزارة التربية، والدوام يرجع الاثنين 15 مارس.'},
-{id:'e492027-05-15',t:'عطلة عيد الأضحى للمدارس',s:'2027-05-15',e:'2027-05-18',ty:'sch',em:'fed',st:'c',p:'للطلاب حسب تقويم وزارة التربية، والدوام يرجع الأربعاء 19 مايو.'},
+{id:'e492027-05-15',t:'عطلة عيد الأضحى للمدارس',s:'2027-05-15',e:'2027-05-18',ty:'sch',em:'fed',st:'c',p:'للطلاب حسب تقويم وزارة التربية، والدوام يرجع الأربعاء 19 مايو. قد تعدّلها الوزارة إذا تأخر العيد يوماً.'},
 {id:'e502026-12-11',t:'مهرجان ليوا الدولي (ليوا 2027)',s:'2026-12-11',e:'2027-01-02',ty:'cul',em:'dhf',st:'c',p:'صحراء ليوا عند تل مرعب، منطقة الظفرة.',o:'https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-liwa-international-festival-2027-liwa-2027-to-take-place-in-al-dhafra-region/'},
 {id:'e512026-12-12',t:'مهرجان الظفرة (الدورة 20): المرحلة الأخيرة',s:'2026-12-12',e:'2027-01-13',ty:'cul',em:'dhf',st:'c',p:'مزاينة الإبل: أشواط النقديات 12–19 ديسمبر، وأشواط الرموز 3–12 يناير، والختام 13 يناير.',o:'https://www.mediaoffice.abudhabi/en/arts-culture/under-patronage-of-uae-president-20th-al-dhafra-festival-to-begin-october-27/'},
 {id:'e522027-01-31',t:'مهرجان العين للتراث',s:'2027-01-31',e:'2027-02-09',ty:'cul',em:'ain',st:'e',l:'متوقع آخر يناير وفبراير، يُعلن الموعد',p:'من هيئة أبوظبي للتراث. الدورة الأولى كانت 31 يناير إلى 9 فبراير 2026 في أدنيك العين.'},
@@ -308,16 +312,22 @@ const B=[
 const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const W=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const DAY=864e5;
+const APP='https://talalalshamsi.github.io/UAE-calendar/';
+// صيغ العدد بالعربي: يوم واحد، يومان، 3–10 أيام، 11+ يوماً
+const dN=n=>n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n+' يوماً';
+const evN=n=>n===1?'مناسبة واحدة':n===2?'مناسبتان':n<=10?n+' مناسبات':n+' مناسبة';
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const t0=new Date();const today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
 const diff=d=>Math.round((d-today)/DAY);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-// بدايات الأشهر الهجرية: [أول يوم ميلادي، رقم الشهر، السنة]. عدّل السطر إذا أعلنت الإمارات بداية الشهر بيوم مختلف
+// بدايات الأشهر الهجرية: [أول يوم ميلادي، رقم الشهر، السنة]. الأساس تقويم أم القرى، مع تأخير يوم للأشهر التي تستحيل فيها رؤية الهلال ليلة 29 في الإمارات (شوال وذو الحجة 1448 وربيع الأول 1449). عدّل السطر إذا أعلنت الإمارات بداية الشهر بيوم مختلف
 const HN=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
-const HM=[['2026-11-11',6,1448],['2026-12-10',7,1448],['2027-01-09',8,1448],['2027-02-08',9,1448],['2027-03-09',10,1448],['2027-04-08',11,1448],['2027-05-07',12,1448],
- ['2027-06-06',1,1449],['2027-07-05',2,1449],['2027-08-03',3,1449],['2027-09-02',4,1449],['2027-10-01',5,1449],['2027-10-31',6,1449],['2027-11-29',7,1449],['2027-12-29',8,1449],['2028-01-28',9,1449],['2028-02-26',10,1449]]
+// أسماء مختصرة لخانة أول الشهر في عرض الشهر (تضيق على الجوالات الصغيرة)
+const HS=['محرم','صفر','ربيع ١','ربيع ٢','جمادى ١','جمادى ٢','رجب','شعبان','رمضان','شوال','القعدة','الحجة'];
+const HM=[['2026-11-11',6,1448],['2026-12-10',7,1448],['2027-01-09',8,1448],['2027-02-08',9,1448],['2027-03-10',10,1448],['2027-04-08',11,1448],['2027-05-08',12,1448],
+ ['2027-06-06',1,1449],['2027-07-05',2,1449],['2027-08-04',3,1449],['2027-09-02',4,1449],['2027-10-01',5,1449],['2027-10-31',6,1449],['2027-11-29',7,1449],['2027-12-29',8,1449],['2028-01-28',9,1449],['2028-02-26',10,1449]]
  .map(([g,m,y])=>({g:pd(g),m,y}));
 let hf;try{hf=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'})}catch(e){}
 const hp=d=>{for(let i=HM.length-2;i>=0;i--)if(d>=HM[i].g){if(d>=HM[i+1].g)break;return{d:Math.round((d-HM[i].g)/DAY)+1,m:HM[i].m,y:HM[i].y}}
@@ -341,7 +351,7 @@ const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.hidde
 const hols=B.filter(x=>x.ty==='hol').sort((a,b)=>a.S-b.S);
 {const nx=hols.find(x=>x.Ee>=today),el=document.getElementById('next');
  if(nx){const n=diff(nx.S);
-  el.innerHTML=`<div class="big">${n<=0?'الآن':n}<small>${n<=0?'إجازة جارية':n===1?'يوم واحد':n<=10?'أيام متبقية':'يوماً متبقياً'}</small></div><div><span style="opacity:.85;font-size:14px">أقرب إجازة رسمية</span><h2>${esc(nx.t)}</h2><p>${esc(rng(nx))} · ${ST[nx.st][0]}</p></div>`}
+  el.innerHTML=`<div class="big">${n<=0?'الآن':n}<small>${n<=0?'إجازة جارية':n===1?'يوم واحد':n===2?'يومان متبقيان':n<=10?'أيام متبقية':'يوماً متبقياً'}</small></div><div><span style="opacity:.85;font-size:14px">أقرب إجازة رسمية</span><h2>${esc(nx.t)}</h2><p>${esc(rng(nx))} · ${ST[nx.st][0]}</p></div>`}
  else el.innerHTML='<div><h2>انتهت إجازات 2027</h2></div>'}
 
 // ribbon
@@ -366,7 +376,7 @@ const hols=B.filter(x=>x.ty==='hol').sort((a,b)=>a.S-b.S);
  hols.forEach(x=>{let a=x.S,b=x.Ee;while(isOff(add(a,-1)))a=add(a,-1);while(isOff(add(b,1)))b=add(b,1);
   const last=out[out.length-1];if(last&&+last.a===+a){last.t+=' + '+x.t;return}
   out.push({a,b,n:Math.round((b-a)/DAY)+1,t:x.t})});
- document.getElementById('lw').innerHTML=out.filter(o=>o.n>=3).map(o=>`<div class="lwc"><div class="n">${o.n} <span>أيام</span></div><h3>${esc(o.t)}</h3><p>${W[o.a.getDay()]} ${o.a.getDate()} ${M[o.a.getMonth()]} ← ${W[o.b.getDay()]} ${o.b.getDate()} ${M[o.b.getMonth()]}${o.t==='عيد الفطر'?'<br>تصير 6 أيام إذا اكتمل رمضان':''}</p></div>`).join('')}
+ document.getElementById('lw').innerHTML=out.filter(o=>o.n>=3).map(o=>`<div class="lwc"><div class="n">${o.n} <span>أيام</span></div><h3>${esc(o.t)}</h3><p>${W[o.a.getDay()]} ${o.a.getDate()} ${M[o.a.getMonth()]} ← ${W[o.b.getDay()]} ${o.b.getDate()} ${M[o.b.getMonth()]}${o.t==='عيد الفطر'?'<br>تصير 3 أيام إذا ثبتت الرؤية مساء 8 مارس':''}</p></div>`).join('')}
 
 // state
 const st={flt:false,v:'list',ty:'all',em:'all',q:'',fav:false,past:false,cm:null,sel:null};
@@ -384,15 +394,15 @@ document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(
 const match=x=>(st.ty==='all'||x.ty===st.ty)&&(st.em==='all'||x.em===st.em||(st.em==='auh'&&['ain','dhf'].includes(x.em))||(st.em!=='fed'&&['hol','sch','mine'].includes(x.ty)))
  &&(!st.fav||favs.has(x.id))&&(!st.q||nz(x.t+' '+(x.p||'')+' '+T[x.ty]+' '+E[x.em]).includes(st.q));
 
-const gcal=x=>{const f=d=>iso(d).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+f(x.S)+'/'+f(add(x.Ee,1))+'&details='+encodeURIComponent((x.p||'')+' — تقويم الإمارات 2027')};
-const wa=x=>'https://wa.me/?text='+encodeURIComponent(x.t+'\n'+rng(x)+(x.p?'\n'+x.p:''));
+const gcal=x=>{const f=d=>iso(d).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+f(x.S)+'/'+f(add(x.Ee,1))+'&details='+encodeURIComponent((x.p||'')+' — تقويم الإمارات 2027\n'+APP)};
+const wa=x=>'https://wa.me/?text='+encodeURIComponent(x.t+'\n'+rng(x)+(x.p?'\n'+x.p:'')+(x.ty==='mine'?'':'\n'+APP));
 
 const book=x=>{if(x.Ee<today)return '';let s='';
- if(x.pl||(PLC[x.em]&&['spt','exh','cul'].includes(x.ty)&&!['m','e'].includes(x.st)))s+=`<a href="${aff(x.pl||PLC[x.em])}" target="_blank" rel="noopener sponsored">التذاكر</a>`;
+ if(x.pl)s+=`<a href="${aff(x.pl)}" target="_blank" rel="noopener sponsored">التذاكر</a>`;
  if(x.u)s+=`<a href="${esc(x.u)}" target="_blank" rel="noopener">الموقع الرسمي</a>`;return s};
 function card(x){
  const past=x.Ee<today,n=diff(x.S),on=x.S<=today&&x.Ee>=today,s=ST[x.st];
- const when=on?'يجري الآن':past?'انتهى':n===1?'غداً':'بعد '+n+' يوماً';
+ const when=on?'يجري الآن':past?'انتهى':n===1?'غداً':'بعد '+dN(n);
  return `<article class="ev ${x.ty}${past?' past':''}">
   <div class="d"><b>${x.S.getDate()}</b><span>${M[x.S.getMonth()]}</span></div>
   <div><h3>${esc(x.t)}</h3><div class="meta">${esc(rng(x))}${x.l?'':' · '+esc(hij(x.S))}</div>
@@ -409,24 +419,28 @@ function render(){
  renderMine()}
 
 function renderList(){
- const y0=new Date(2027,0,1);
- const L=all().filter(x=>match(x)&&(st.past||x.Ee>=today)).map(x=>({x,k:x.S<y0?y0:x.S})).sort((a,b)=>a.k-b.k||a.x.S-b.x.S);
+ const m0=new Date(today.getFullYear(),today.getMonth(),1);
+ // المناسبات الجارية التي بدأت قبل هذا الشهر تظهر أولاً تحت «مستمرة الآن»، والباقي حسب شهر بدايته الفعلي
+ const L=all().filter(x=>match(x)&&(st.past||x.Ee>=today)).map(x=>({x,k:x.S<m0&&x.Ee>=today?-1:x.S.getFullYear()*12+x.S.getMonth()})).sort((a,b)=>a.k-b.k||a.x.S-b.x.S);
  if(!L.length){main.innerHTML='<p class="empty">لا توجد نتائج. جرّب تصفية أخرى أو فعّل «المنتهية».</p>';return}
- const g=new Map();L.forEach(o=>{const k=o.k.getFullYear()*12+o.k.getMonth();(g.get(k)||g.set(k,[]).get(k)).push(o.x)});
- main.innerHTML=[...g].map(([k,a])=>`<section class="month"><h2>${M[k%12]}${Math.floor(k/12)!==2027?' '+Math.floor(k/12):''} <small>${a.length} ${a.length>2&&a.length<11?'مناسبات':'مناسبة'}</small></h2><div class="list">${a.map(card).join('')}</div></section>`).join('')}
+ const g=new Map();L.forEach(o=>{(g.get(o.k)||g.set(o.k,[]).get(o.k)).push(o.x)});
+ main.innerHTML=[...g].map(([k,a])=>`<section class="month"><h2>${k<0?'مستمرة الآن':M[k%12]+(Math.floor(k/12)!==2027?' '+Math.floor(k/12):'')} <small>${evN(a.length)}</small></h2><div class="list">${a.map(card).join('')}</div></section>`).join('')}
 
+// حدود التنقل في عرض الشهر: من أول شهر فيه مناسبة إلى آخر شهر فيه مناسبة
+const mIdx=d=>d.getFullYear()*12+d.getMonth();
 function renderMonth(){
+ const A=all(),mMin=Math.min(...A.map(x=>mIdx(x.S))),mMax=Math.max(...A.map(x=>mIdx(x.Ee)));
  if(!st.cm){const c=today<new Date(2027,0,1)?new Date(2027,0,1):today;st.cm=new Date(c.getFullYear(),c.getMonth(),1)}
  const y=st.cm.getFullYear(),m=st.cm.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
  const ev=all().filter(match),lead=(first.getDay()+6)%7;
  const on=d=>ev.filter(x=>x.S<=d&&x.Ee>=d);
- let h=`<div class="cal"><div class="calh"><button class="nav" data-n="-1" aria-label="الشهر السابق">→</button><div style="text-align:center"><h2>${M[m]} ${y}</h2><div class="hij">${(()=>{const a=hp(first),b=hp(new Date(y,m,days));if(!a||!b)return '';return esc(HN[a.m-1]+(a.y!==b.y?' '+a.y:'')+(a.m!==b.m||a.y!==b.y?' – '+HN[b.m-1]:'')+' '+b.y+' هـ')})()}</div></div><button class="nav" data-n="1" aria-label="الشهر التالي">←</button></div><div class="grid">`;
+ let h=`<div class="cal"><div class="calh"><button class="nav" data-n="-1" aria-label="الشهر السابق"${mIdx(st.cm)<=mMin?' disabled':''}>→</button><div style="text-align:center"><h2>${M[m]} ${y}</h2><div class="hij">${(()=>{const a=hp(first),b=hp(new Date(y,m,days));if(!a||!b)return '';return esc(HN[a.m-1]+(a.y!==b.y?' '+a.y:'')+(a.m!==b.m||a.y!==b.y?' – '+HN[b.m-1]:'')+' '+b.y+' هـ')})()}</div></div><button class="nav" data-n="1" aria-label="الشهر التالي"${mIdx(st.cm)>=mMax?' disabled':''}>←</button></div><div class="grid">`;
  h+=['ن','ث','ر','خ','ج','س','ح'].map(w=>`<div class="wd">${w}</div>`).join('');
  for(let i=0;i<lead;i++)h+='<div class="dc o"></div>';
  for(let i=1;i<=days;i++){const d=new Date(y,m,i),es=on(d),dw=d.getDay();
   const c=['dc',dw===0||dw===6?'we':'',es.some(x=>x.ty==='hol')?'h':'',es.some(x=>x.ty==='sch'&&+x.S!==+x.Ee)?'sc':'',+d===+today?'t':'',st.sel&&+d===+st.sel?'sel':''].join(' ');
-  h+=`<button class="${c}" data-d="${iso(d)}" aria-label="${i} ${M[m]}، ${esc(hij(d))}، ${es.length} مناسبة">${i}${(()=>{const h=hp(d);return h?`<small class="hd${h.d===1?' h1':''}">${h.d===1?HN[h.m-1]:h.d}</small>`:''})()}<span class="dots">${es.filter(x=>x.ty!=='hol'&&x.ty!=='sch'&&x.st!=='m'&&x.Ee-x.S<14*DAY).slice(0,4).map(x=>`<i class="${x.ty}"></i>`).join('')}</span></button>`}
- h+='</div></div><div id="dayl"></div>';main.innerHTML=h;
+  h+=`<button class="${c}" data-d="${iso(d)}" aria-label="${i} ${M[m]}، ${esc(hij(d))}، ${evN(es.length)}">${i}${(()=>{const h=hp(d);return h?`<small class="hd${h.d===1?' h1':''}">${h.d===1?HS[h.m-1]:h.d}</small>`:''})()}<span class="dots">${es.filter(x=>x.ty!=='hol'&&x.ty!=='sch'&&x.st!=='m'&&x.Ee-x.S<14*DAY).slice(0,4).map(x=>`<i class="${x.ty}"></i>`).join('')}</span></button>`}
+ h+='</div><div class="mleg"><span class="lh">إجازة رسمية</span><span class="ls">عطلة مدارس</span><span><i class="cul"></i>ثقافة</span><span><i class="shop"></i>تسوق</span><span><i class="spt"></i>رياضة</span><span><i class="exh"></i>معارض</span><span><i class="nat"></i>وطنية ودينية</span><span><i class="mine"></i>مناسباتي</span></div></div><div id="dayl"></div>';main.innerHTML=h;
  const s=st.sel&&st.sel.getMonth()===m&&st.sel.getFullYear()===y?st.sel:null;
  const box=document.getElementById('dayl');
  if(s){const es=on(s);box.innerHTML=`<h3>${W[s.getDay()]} ${s.getDate()} ${M[m]} <small style="font-size:14px;color:var(--mute);font-weight:400">${esc(hij(s))}</small></h3>`+(es.length?`<div class="list">${es.map(card).join('')}</div>`:'<p class="empty" style="padding:16px 0">ما فيه مناسبات هذا اليوم.</p>')}
@@ -465,7 +479,7 @@ document.getElementById('fdel').onclick=()=>{mine=mine.filter(x=>x.id!==editing.
 main.onclick=e=>{
  const s=e.target.closest('.star');if(s){const id=s.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);sv('uaecal-fav',[...favs]);s.setAttribute('aria-pressed',favs.has(id));if(st.fav||st.v==='mine')render();return}
  const ed=e.target.closest('[data-ed]');if(ed){openDlg(ed.dataset.ed);return}
- const n=e.target.closest('.nav');if(n){st.cm=new Date(st.cm.getFullYear(),st.cm.getMonth()+ +n.dataset.n,1);st.sel=null;render();return}
+ const n=e.target.closest('.nav');if(n){if(n.disabled)return;st.cm=new Date(st.cm.getFullYear(),st.cm.getMonth()+ +n.dataset.n,1);st.sel=null;render();return}
  const d=e.target.closest('.dc[data-d]');if(d){const v=pd(d.dataset.d);st.sel=st.sel&&+st.sel===+v?null:v;render();document.getElementById('dayl').scrollIntoView({behavior:'smooth',block:'nearest'})}};
 render();
 document.getElementById('offs').innerHTML='تأكد من المواعيد من المصادر الرسمية: '+Object.values(OFF).map(([u,n])=>`<a href="${u}" target="_blank" rel="noopener" style="color:inherit">${n}</a>`).join(' · ');

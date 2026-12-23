@@ -1,4 +1,4 @@
-const C='uaecal-v17';
+const C='uaecal-v18';
 // ملفات التطبيق الأساسية تُحفظ عند التثبيت، فيفتح التطبيق بدون نت من أول مرة
 const CORE=['./','index.html','manifest.json','privacy.html','fonts/fonts.css','icons/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)));self.skipWaiting()});

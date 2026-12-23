@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تقويم الإمارات 2027</title>
-<meta name="claude:search" content="تطبيق تقويم عربي يجمع الإجازات الرسمية والمناسبات الوطنية وعطل المدارس والمهرجانات والفعاليات الرياضية والمعارض في الإمارات لسنة 2027. فيه عد تنازلي لأقرب إجازة، عرض قائمة وعرض شهري، الإجازات الطويلة، التاريخ الهجري، المفضلة، وإضافة مناسبات شخصية. UAE holidays and events calendar app.">
+<title>تقويم الإمارات</title>
+<meta name="claude:search" content="تطبيق تقويم عربي يجمع الإجازات الرسمية والمناسبات الوطنية وعطل المدارس والمهرجانات والفعاليات الرياضية والمعارض في الإمارات. فيه عد تنازلي لأقرب إجازة، عرض قائمة وعرض شهري، الإجازات الطويلة، التاريخ الهجري، المفضلة، وإضافة مناسبات شخصية. UAE holidays and events calendar app.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#fcfaf6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141110" media="(prefers-color-scheme: dark)">
@@ -50,7 +50,7 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <header class="hero">
  <div class="wrap">
-  <div class="top"><h1>تقويم الإمارات 2027</h1><span class="sub">الإجازات · المدارس · المهرجانات · الرياضة</span></div>
+  <div class="top"><h1>تقويم الإمارات</h1><span class="sub">الإجازات · المدارس · المهرجانات · الرياضة</span></div>
   <div class="next" id="next"></div>
   <div class="ribbon" id="ribbon" aria-hidden="true"></div>
   <div class="legend"><span>إجازة رسمية</span><span class="s">عطلة مدارس</span><span class="f">مهرجان أو موسم</span></div>
@@ -343,26 +343,28 @@ let mine=ld('uaecal-mine',[]);if(!Array.isArray(mine))mine=[];
 const MIG={"e172027-02-08":"e132027-02-08","e182027-02-14":"e142027-02-14","e192027-02-26":"e152027-02-26","e202027-03-09":"e162027-03-09","e212027-03-15":"e172027-03-15","e222027-03-21":"e182027-03-21","e232027-03-27":"e192027-03-27","e242027-04-05":"e202027-04-05","e252027-04-09":"e212027-04-09","e262027-04-23":"e222027-04-23","e272027-05-13":"e232027-05-13","e282027-05-15":"e242027-05-15","e292027-05-16":"e252027-05-16","e302027-06-06":"e262027-06-06","e312027-07-01":"e272027-07-01","e322027-07-02":"e282027-07-02","e332027-08-02":"e292027-08-02","e342027-08-14":"e302027-08-14","e352027-08-28":"e312027-08-28","e362027-08-30":"e322027-08-30","e372027-09-30":"e332027-09-30","e382027-10-07":"e342027-10-07","e392027-10-11":"e352027-10-11","e402027-10-21":"e362027-10-21","e412027-10-30":"e372027-10-30","e422027-11-01":"e382027-11-01","e432027-11-03":"e392027-11-03","e442027-11-15":"e402027-11-15","e452027-11-29":"e412027-11-29","e462027-11-30":"e422027-11-30","e472027-12-02":"e432027-12-02","e482027-12-03":"e442027-12-03","e492027-12-06":"e452027-12-06","e502027-12-10":"e462027-12-10","e512027-12-13":"e472027-12-13","e522027-03-08":"e482027-03-08","e532027-05-15":"e492027-05-15","e542026-12-11":"e502026-12-11","e552026-12-12":"e512026-12-12","e562027-01-31":"e522027-01-31","e572027-07-14":"e532027-07-14","e582027-07-25":"e542027-07-25","e592027-10-16":"e552027-10-16","e602027-10-27":"e562027-10-27","e612027-11-17":"e572027-11-17","e622027-11-24":"e582027-11-24","e632027-12-02":"e592027-12-02","e642027-12-11":"e602027-12-11","e652027-01-10":"e612027-01-10","e662027-01-21":"e622027-01-21","e672027-01-25":"e632027-01-25","e682027-02-01":"e642027-02-01","e692027-03-15":"e652027-03-15","e702027-03-18":"e662027-03-18","e712027-08-27":"e672027-08-27","e722027-11-01":"e682027-11-01","e732027-01-07":"e692027-01-07","e742027-02-04":"e702027-02-04","e752027-02-01":"e712027-02-01","e762027-02-28":"e722027-02-28","e772027-03-01":"e732027-03-01","e782027-03-11":"e742027-03-11","e792027-07-18":"e752027-07-18","e802026-12-09":"e762026-12-09","e812026-10-23":"e772026-10-23","e822027-01-17":"e782027-01-17","e832027-01-22":"e792027-01-22","e842027-01-27":"e802027-01-27","e852027-02-03":"e812027-02-03","e862027-02-15":"e822027-02-15","e872027-03-17":"e832027-03-17","e882027-04-09":"e842027-04-09","e892027-05-03":"e852027-05-03","e902027-05-28":"e862027-05-28","e912027-11-10":"e872027-11-10"};
 let favs=new Set(ld('uaecal-fav',[]).map(k=>MIG[k]||k));sv('uaecal-fav',[...favs]);
 const all=()=>B.concat(mine.map(x=>prep({...x,ty:'mine',em:'fed',st:'c'})));
-const rng=x=>{if(x.l)return x.l;const f=d=>W[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]+(d.getFullYear()!==2027?' '+d.getFullYear():'');
+const rng=x=>{if(x.l)return x.l;const f=d=>W[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]+(d.getFullYear()!==YR?' '+d.getFullYear():'');
  return +x.S===+x.Ee?f(x.S):f(x.S)+' ← '+f(x.Ee)};
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2200)};
 
 // hero
 const hols=B.filter(x=>x.ty==='hol').sort((a,b)=>a.S-b.S);
+// سنة العرض: سنة أقرب إجازة رسمية قادمة، أو آخر سنة في البيانات
+const YR=((hols.find(x=>x.Ee>=today)||hols[hols.length-1]||{S:today}).S).getFullYear();
 {const nx=hols.find(x=>x.Ee>=today),el=document.getElementById('next');
  if(nx){const n=diff(nx.S);
   el.innerHTML=`<div class="big">${n<=0?'الآن':n}<small>${n<=0?'إجازة جارية':n===1?'يوم واحد':n===2?'يومان متبقيان':n<=10?'أيام متبقية':'يوماً متبقياً'}</small></div><div><span style="opacity:.85;font-size:14px">أقرب إجازة رسمية</span><h2>${esc(nx.t)}</h2><p>${esc(rng(nx))} · ${ST[nx.st][0]}</p></div>`}
- else el.innerHTML='<div><h2>انتهت إجازات 2027</h2></div>'}
+ else el.innerHTML='<div><h2>ما في إجازات رسمية قادمة في التقويم حالياً</h2></div>'}
 
 // ribbon
-{const y0=new Date(2027,0,1),r=document.getElementById('ribbon');let h='';
- const pos=d=>Math.max(0,Math.min(100,(d-y0)/DAY/365*100));
+{const y0=new Date(YR,0,1),y1=new Date(YR+1,0,1),yd=Math.round((y1-y0)/DAY),r=document.getElementById('ribbon');let h='';
+ const pos=d=>Math.max(0,Math.min(100,(d-y0)/DAY/yd*100));
  const bar=(x,c)=>{const a=pos(x.S),b=pos(add(x.Ee,1));if(b>a)h+=`<i class="${c}" style="right:${a}%;width:max(3px,${b-a}%)"></i>`};
  B.filter(x=>x.ty==='shop'&&x.st==='c').forEach(x=>bar(x,'f'));
  B.filter(x=>x.ty==='sch'&&+x.S!==+x.Ee).forEach(x=>bar(x,'s'));
  hols.forEach(x=>bar(x,'h'));
- M.forEach((m,i)=>{if(i%2===0)h+=`<b style="right:${pos(new Date(2027,i,15))}%">${m}</b>`});
- if(today>=y0&&today<new Date(2028,0,1))h+=`<span class="now" style="right:${pos(today)}%"></span>`;
+ M.forEach((m,i)=>{if(i%2===0)h+=`<b style="right:${pos(new Date(YR,i,15))}%">${m}</b>`});
+ if(today>=y0&&today<y1)h+=`<span class="now" style="right:${pos(today)}%"></span>`;
  r.innerHTML=h}
 
 // happening now
@@ -394,7 +396,7 @@ document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(
 const match=x=>(st.ty==='all'||x.ty===st.ty)&&(st.em==='all'||x.em===st.em||(st.em==='auh'&&['ain','dhf'].includes(x.em))||(st.em!=='fed'&&['hol','sch','mine'].includes(x.ty)))
  &&(!st.fav||favs.has(x.id))&&(!st.q||nz(x.t+' '+(x.p||'')+' '+T[x.ty]+' '+E[x.em]).includes(st.q));
 
-const gcal=x=>{const f=d=>iso(d).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+f(x.S)+'/'+f(add(x.Ee,1))+'&details='+encodeURIComponent((x.p||'')+' — تقويم الإمارات 2027\n'+APP)};
+const gcal=x=>{const f=d=>iso(d).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+f(x.S)+'/'+f(add(x.Ee,1))+'&details='+encodeURIComponent((x.p||'')+' — تقويم الإمارات\n'+APP)};
 const wa=x=>'https://wa.me/?text='+encodeURIComponent(x.t+'\n'+rng(x)+(x.p?'\n'+x.p:'')+(x.ty==='mine'?'':'\n'+APP));
 
 const book=x=>{if(x.Ee<today)return '';let s='';
@@ -424,13 +426,13 @@ function renderList(){
  const L=all().filter(x=>match(x)&&(st.past||x.Ee>=today)).map(x=>({x,k:x.S<m0&&x.Ee>=today?-1:x.S.getFullYear()*12+x.S.getMonth()})).sort((a,b)=>a.k-b.k||a.x.S-b.x.S);
  if(!L.length){main.innerHTML='<p class="empty">لا توجد نتائج. جرّب تصفية أخرى أو فعّل «المنتهية».</p>';return}
  const g=new Map();L.forEach(o=>{(g.get(o.k)||g.set(o.k,[]).get(o.k)).push(o.x)});
- main.innerHTML=[...g].map(([k,a])=>`<section class="month"><h2>${k<0?'مستمرة الآن':M[k%12]+(Math.floor(k/12)!==2027?' '+Math.floor(k/12):'')} <small>${evN(a.length)}</small></h2><div class="list">${a.map(card).join('')}</div></section>`).join('')}
+ main.innerHTML=[...g].map(([k,a])=>`<section class="month"><h2>${k<0?'مستمرة الآن':M[k%12]+(Math.floor(k/12)!==YR?' '+Math.floor(k/12):'')} <small>${evN(a.length)}</small></h2><div class="list">${a.map(card).join('')}</div></section>`).join('')}
 
 // حدود التنقل في عرض الشهر: من أول شهر فيه مناسبة إلى آخر شهر فيه مناسبة
 const mIdx=d=>d.getFullYear()*12+d.getMonth();
 function renderMonth(){
  const A=all(),mMin=Math.min(...A.map(x=>mIdx(x.S))),mMax=Math.max(...A.map(x=>mIdx(x.Ee)));
- if(!st.cm){const c=today<new Date(2027,0,1)?new Date(2027,0,1):today;st.cm=new Date(c.getFullYear(),c.getMonth(),1)}
+ if(!st.cm){const c=today<new Date(YR,0,1)?new Date(YR,0,1):today;st.cm=new Date(c.getFullYear(),c.getMonth(),1)}
  const y=st.cm.getFullYear(),m=st.cm.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
  const ev=all().filter(match),lead=(first.getDay()+6)%7;
  const on=d=>ev.filter(x=>x.S<=d&&x.Ee>=d);

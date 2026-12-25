@@ -93,3 +93,17 @@ test('Hijri holidays match the month table and stay "expected"', () => {
     assert.equal(find(t).st, 'x', `${t} must stay «متوقع» until announced`);
   }
 });
+
+test('Year and Day of Resilience (عام العزم، يوم العزم) as announced on 23 Dec 2026', () => {
+  const year = find('عام العزم'), day = find('يوم العزم');
+  assert.equal(year.s, '2027-01-01');
+  assert.equal(year.e, '2027-12-31');
+  assert.equal(day.s, '2027-02-28');
+  assert.equal(day.e, undefined);
+  for (const x of [year, day]) {
+    assert.equal(x.ty, 'nat', `${x.t} is a national occasion, not a holiday`);
+    assert.equal(x.em, 'fed');
+    assert.equal(x.st, 'c');
+    assert.match(x.o, /^https:\/\/www\.wam\.ae\//, `${x.t} cites WAM`);
+  }
+});

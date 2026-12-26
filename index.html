@@ -174,6 +174,12 @@ dialog input,dialog textarea{font-size:16px;border:1px solid var(--line);border-
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fend{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap}
 .toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:20}
+.calm{position:fixed;z-index:30;min-width:200px;max-width:calc(100vw - 16px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.22);padding:6px;display:grid;gap:2px}
+.calm[hidden]{display:none}
+.calm [role=menuitem]{display:flex;flex-direction:column;align-items:flex-start;text-align:start;min-height:44px;justify-content:center;padding:8px 12px;border:0;background:none;border-radius:10px;color:inherit;font:inherit;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer}
+.calm [role=menuitem]:hover{background:var(--sand)}
+.calm [role=menuitem]:focus-visible{background:var(--sand);outline:2px solid var(--red);outline-offset:-2px}
+.calm small{font-size:12px;font-weight:400;color:var(--mute)}
 </style>
 <dialog id="dlg"><form id="frm" method="dialog">
  <h2 id="dlgt">مناسبة جديدة</h2>
@@ -183,6 +189,11 @@ dialog input,dialog textarea{font-size:16px;border:1px solid var(--line);border-
  <div class="fend"><button class="btn" value="ok">حفظ</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button><button class="btn ghost" id="fdel" type="button" hidden>حذف</button></div>
 </form></dialog>
 <div class="toast" id="toast" hidden></div>
+<div class="calm" id="calm" role="menu" aria-label="أضف إلى التقويم" hidden>
+ <button type="button" role="menuitem" data-c="ics">تقويم الجوال<small>آيفون والتقويم المثبت في جهازك</small></button>
+ <a role="menuitem" data-c="g" href="#" target="_blank" rel="noopener">Google</a>
+ <a role="menuitem" data-c="o" href="#" target="_blank" rel="noopener">Outlook</a>
+</div>
 
 
 <style>
@@ -398,7 +409,22 @@ document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(
 const match=x=>(st.ty==='all'||x.ty===st.ty)&&(st.em==='all'||x.em===st.em||(st.em==='auh'&&['ain','dhf'].includes(x.em))||(st.em!=='fed'&&['hol','sch','mine'].includes(x.ty)))
  &&(!st.fav||favs.has(x.id))&&(!st.q||nz(x.t+' '+(x.p||'')+' '+T[x.ty]+' '+E[x.em]).includes(st.q));
 
-const gcal=x=>{const f=d=>iso(d).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+f(x.S)+'/'+f(add(x.Ee,1))+'&details='+encodeURIComponent((x.p||'')+' — تقويم الإمارات\n'+APP)};
+// cal:start — روابط وملف «+ للتقويم». المناسبات كلها يوم كامل، ونهاية اليوم الكامل حصرية (اليوم اللي بعد آخر يوم)
+const cdesc=x=>(x.p||'')+' — تقويم الإمارات\n'+APP;
+const gcal=x=>{const f=d=>iso(d).replace(/-/g,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+f(x.S)+'/'+f(add(x.Ee,1))+'&details='+encodeURIComponent(cdesc(x))};
+const outl=x=>'https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&allday=true&startdt='+iso(x.S)+'&enddt='+iso(add(x.Ee,1))+'&subject='+encodeURIComponent(x.t)+'&body='+encodeURIComponent(cdesc(x));
+// نص iCalendar (RFC 5545): نهرّب \ ; , والسطر الجديد، ونطوي السطر عند 75 بايت بدون ما نقسم حرفاً عربياً
+const ie=s=>String(s).replace(/\r/g,'').replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,'\\n');
+const fold=l=>{const B8=c=>c.codePointAt(0)<0x80?1:c.codePointAt(0)<0x800?2:c.codePointAt(0)<0x10000?3:4;let o='',n=0,lim=75;
+ for(const c of l){const b=B8(c);if(n+b>lim){o+='\r\n ';n=1;lim=75}o+=c;n+=b}return o};
+const uid=x=>String(x.id).replace(/[^A-Za-z0-9._-]/g,'_')+'@talalalshamsi.github.io';
+const ics=(x,now)=>{const f=d=>iso(d).replace(/-/g,'');
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//INCIRA//UAE Calendar//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-TIMEZONE:Asia/Dubai',
+  'BEGIN:VEVENT','UID:'+uid(x),'DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
+  'DTSTART;VALUE=DATE:'+f(x.S),'DTEND;VALUE=DATE:'+f(add(x.Ee,1)),'SUMMARY:'+ie(x.t),'DESCRIPTION:'+ie(cdesc(x)),'URL:'+APP,'TRANSP:TRANSPARENT',
+  'END:VEVENT','END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'};
+const icsName=x=>(String(x.t).replace(/[\\/:*?"<>|\r\n]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60)||'event')+'.ics';
+// cal:end
 const wa=x=>'https://wa.me/?text='+encodeURIComponent(x.t+'\n'+rng(x)+(x.p?'\n'+x.p:'')+(x.ty==='mine'?'':'\n'+APP));
 
 const book=x=>{if(x.Ee<today)return '';let s='';
@@ -412,7 +438,7 @@ function card(x){
   <div><h3>${esc(x.t)}</h3><div class="meta">${esc(rng(x))}${x.l?'':' · '+esc(hij(x.S))}</div>
    <div class="tags"><span class="tag">${T[x.ty]}</span>${x.ty==='mine'?'':`<span class="tag">${E[x.em]}</span><span class="tag ${s[1]}">${s[0]}</span>`}<span class="tag">${when}</span></div>
    ${x.p?`<p>${esc(x.p)}</p>`:''}
-   <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${offu(x)?`<a href="${esc(offu(x))}" target="_blank" rel="noopener">المصدر الرسمي</a>`:''}${book(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div>
+   <div class="acts"><button type="button" data-cal="${esc(x.id)}" aria-haspopup="menu" aria-expanded="false" aria-controls="calm">+ للتقويم</button><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${offu(x)?`<a href="${esc(offu(x))}" target="_blank" rel="noopener">المصدر الرسمي</a>`:''}${book(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div>
   <button class="star" data-id="${esc(x.id)}" aria-pressed="${favs.has(x.id)}" aria-label="مفضلة">★</button></article>`}
 
 const main=document.getElementById('main');
@@ -485,6 +511,32 @@ main.onclick=e=>{
  const ed=e.target.closest('[data-ed]');if(ed){openDlg(ed.dataset.ed);return}
  const n=e.target.closest('.nav');if(n){if(n.disabled)return;st.cm=new Date(st.cm.getFullYear(),st.cm.getMonth()+ +n.dataset.n,1);st.sel=null;render();return}
  const d=e.target.closest('.dc[data-d]');if(d){const v=pd(d.dataset.d);st.sel=st.sel&&+st.sel===+v?null:v;render();document.getElementById('dayl').scrollIntoView({behavior:'smooth',block:'nearest'})}};
+// قائمة «+ للتقويم»: قائمة وحدة مشتركة تنفتح تحت الزر اللي انضغط، وتنسكر بـ Esc أو بالضغط برّا أو بالتمرير
+const calm=document.getElementById('calm'),cIt=[...calm.querySelectorAll('[role=menuitem]')];let cOp=null,cEv=null;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const calClose=(back)=>{if(!cOp)return;calm.hidden=true;cOp.setAttribute('aria-expanded','false');if(back&&cOp.isConnected)cOp.focus();cOp=null;cEv=null};
+const calOpen=(b,x)=>{calClose();cOp=b;cEv=x;calm.querySelector('[data-c=g]').href=gcal(x);calm.querySelector('[data-c=o]').href=outl(x);
+ calm.hidden=false;b.setAttribute('aria-expanded','true');
+ const r=b.getBoundingClientRect(),w=calm.offsetWidth,h=calm.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
+ calm.style.left=Math.max(8,Math.min(r.right-w,vw-w-8))+'px';calm.style.top=(r.bottom+6+h<=vh-8||r.top-6-h<8?Math.min(r.bottom+6,vh-h-8):r.top-6-h)+'px';cIt[0].focus()};
+const calIcs=x=>{const s=ics(x,new Date());
+ // آيفون: رابط data يفتح نافذة «إضافة إلى التقويم» مباشرة. غيره: ننزّل ملف .ics ويفتحه تطبيق التقويم
+ if(IOS){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(s);return}
+ const u=URL.createObjectURL(new Blob([s],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=icsName(x);
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('تم تنزيل ملف التقويم، افتحه لإضافة المناسبة')};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-cal]');
+ if(b){e.preventDefault();if(cOp===b){calClose(true);return}const x=all().find(o=>o.id===b.dataset.cal);if(x)calOpen(b,x);return}
+ const it=e.target.closest('#calm [role=menuitem]');
+ if(it){const x=cEv;if(it.dataset.c==='ics'){e.preventDefault();calClose(true);if(x)calIcs(x)}else setTimeout(()=>calClose(false),0);return}
+ if(cOp&&!calm.contains(e.target))calClose(false)});
+calm.addEventListener('keydown',e=>{const i=cIt.indexOf(document.activeElement);
+ if(e.key==='Escape'){e.preventDefault();calClose(true)}
+ else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cIt[(i+(e.key==='ArrowDown'?1:cIt.length-1))%cIt.length].focus()}
+ else if(e.key==='Home'||e.key==='End'){e.preventDefault();cIt[e.key==='Home'?0:cIt.length-1].focus()}
+ else if(e.key==='Tab')calClose(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cOp)calClose(true)});
+window.addEventListener('scroll',()=>calClose(false),{passive:true});window.addEventListener('resize',()=>calClose(false));
 render();
 document.getElementById('offs').innerHTML='تأكد من المواعيد من المصادر الرسمية: '+Object.values(OFF).map(([u,n])=>`<a href="${u}" target="_blank" rel="noopener" style="color:inherit">${n}</a>`).join(' · ');
 }

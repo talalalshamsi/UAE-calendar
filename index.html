@@ -106,7 +106,19 @@ main{padding:6px 0 30px;min-height:60vh}
 .month h2{font-size:28px;display:flex;align-items:baseline;gap:10px}
 .month h2 small{font-size:14px;color:var(--mute);font-family:"IBM Plex Sans Arabic";font-weight:400}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px}
-.ev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:start}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:start}
+/* البطاقة مطوية: مربع التاريخ والعنوان وسطر واحد، والضغط في أي مكان من رأسها يفتح الباقي مكانه */
+.evh{position:relative;display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center}
+.evh h3 button{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.evh h3 button::after{content:"";position:absolute;inset:-6px;border-radius:14px}
+.evh h3 button:focus-visible{outline:none}.evh h3 button:focus-visible::after{outline:3px solid var(--red)}
+@media (hover:hover){.evh:hover h3{color:var(--red)}}
+.sum{font-size:13px;color:var(--mute);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.sum .tag{font-size:11px;padding:0 6px;line-height:1.6}
+.chev{display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:translateY(-2px) rotate(-45deg);transition:transform .2s;margin-inline-start:2px}.ev.open .chev{transform:translateY(1px) rotate(135deg)}
+.evx{grid-column:1/-1;padding:4px 0 2px;padding-inline-start:74px}
+.ev.open .evx{animation:evin .2s ease-out}
+@keyframes evin{from{opacity:0;transform:translateY(-4px)}}
 .ev.past{opacity:.55}
 .d{background:var(--sand);border-radius:10px;text-align:center;padding:8px 0;line-height:1.1}
 .d b{display:block;font-family:"Reem Kufi";font-size:26px}
@@ -122,7 +134,7 @@ main{padding:6px 0 30px;min-height:60vh}
 .ev p{margin:6px 0 0;font-size:14px}
 .acts{display:flex;gap:14px;margin-top:8px;font-size:13px;flex-wrap:wrap}
 .acts a,.acts button{color:var(--red);text-decoration:none;font-weight:500;background:none;border:0;padding:0;cursor:pointer;min-height:32px}
-.star{border:0;background:none;font-size:22px;color:var(--line);cursor:pointer;width:44px;height:44px;margin:-8px -8px 0 0}
+.star{border:0;background:none;font-size:22px;color:var(--line);cursor:pointer;width:44px;height:44px;margin:-6px -8px 0 0}
 .star[aria-pressed=true]{color:var(--red)}
 .empty{padding:40px 0;text-align:center;color:var(--mute)}
 </style>
@@ -404,16 +416,28 @@ const wa=x=>'https://wa.me/?text='+encodeURIComponent(x.t+'\n'+rng(x)+(x.p?'\n'+
 const book=x=>{if(x.Ee<today)return '';let s='';
  if(x.pl)s+=`<a href="${aff(x.pl)}" target="_blank" rel="noopener sponsored">التذاكر</a>`;
  if(x.u)s+=`<a href="${esc(x.u)}" target="_blank" rel="noopener">الموقع الرسمي</a>`;return s};
+// card:start
+// البطاقات المفتوحة تبقى مفتوحة إذا انعاد الرسم (بحث، تصفية، نجمة)
+const opn=new Set();let cn=0;
 function card(x){
- const past=x.Ee<today,n=diff(x.S),on=x.S<=today&&x.Ee>=today,s=ST[x.st];
+ const past=x.Ee<today,n=diff(x.S),on=x.S<=today&&x.Ee>=today,s=ST[x.st],o=opn.has(x.id),bid='eb'+(++cn);
  const when=on?'يجري الآن':past?'انتهى':n===1?'غداً':'بعد '+dN(n);
- return `<article class="ev ${x.ty}${past?' past':''}">
-  <div class="d"><b>${x.S.getDate()}</b><span>${M[x.S.getMonth()]}</span></div>
-  <div><h3>${esc(x.t)}</h3><div class="meta">${esc(rng(x))}${x.l?'':' · '+esc(hij(x.S))}</div>
-   <div class="tags"><span class="tag">${T[x.ty]}</span>${x.ty==='mine'?'':`<span class="tag">${E[x.em]}</span><span class="tag ${s[1]}">${s[0]}</span>`}<span class="tag">${when}</span></div>
+ // علامة «متوقع» في السطر المختصر فقط إذا ما كان النص نفسه يقولها (المواعيد التقريبية نصها فيه «متوقع» أو «يُعلن»)
+ const badge=x.ty!=='mine'&&x.st!=='c'&&!x.l?`<span class="tag ${s[1]}">متوقع</span>`:'';
+ return `<article class="ev ${x.ty}${past?' past':''}${o?' open':''}" data-id="${esc(x.id)}">
+  <div class="evh"><div class="d" aria-hidden="true"><b>${x.S.getDate()}</b><span>${M[x.S.getMonth()]}</span></div>
+   <div><h3><button type="button" aria-expanded="${o}" aria-controls="${bid}">${esc(x.t)}</button></h3>
+   <div class="sum"><span>${esc(rng(x))} · ${when}</span>${badge}<span class="chev" aria-hidden="true"></span></div></div></div>
+  <button class="star" data-id="${esc(x.id)}" aria-pressed="${favs.has(x.id)}" aria-label="مفضلة">★</button>
+  <div class="evx" id="${bid}"${o?'':' hidden'}>${x.l?'':`<div class="meta">${esc(hij(x.S))}</div>`}
+   <div class="tags"><span class="tag">${T[x.ty]}</span>${x.ty==='mine'?'':`<span class="tag">${E[x.em]}</span><span class="tag ${s[1]}">${s[0]}</span>`}</div>
    ${x.p?`<p>${esc(x.p)}</p>`:''}
-   <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${offu(x)?`<a href="${esc(offu(x))}" target="_blank" rel="noopener">المصدر الرسمي</a>`:''}${book(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div>
-  <button class="star" data-id="${esc(x.id)}" aria-pressed="${favs.has(x.id)}" aria-label="مفضلة">★</button></article>`}
+   <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${offu(x)?`<a href="${esc(offu(x))}" target="_blank" rel="noopener">المصدر الرسمي</a>`:''}${book(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div></article>`}
+// card:end
+// فتح وسكر البطاقة مكانها، على مستوى الصفحة عشان يشتغل وين ما ظهرت البطاقة
+document.addEventListener('click',e=>{const b=e.target.closest('.evh button');if(!b)return;
+ const a=b.closest('.ev'),bx=document.getElementById(b.getAttribute('aria-controls')),o=b.getAttribute('aria-expanded')!=='true';
+ b.setAttribute('aria-expanded',o);a.classList.toggle('open',o);if(bx)bx.hidden=!o;o?opn.add(a.dataset.id):opn.delete(a.dataset.id)});
 
 const main=document.getElementById('main');
 function render(){

@@ -107,3 +107,20 @@ test('Year and Day of Resilience (عام العزم، يوم العزم) as anno
     assert.match(x.o, /^https:\/\/www\.wam\.ae\//, `${x.t} cites WAM`);
   }
 });
+
+test('date range shows the year on both ends when it crosses a year', () => {
+  const W = Function(`return ${slice('const W=[', '];', 1)}`)();
+  const M = Function(`return ${slice('const M=[', '];', 1)}`)();
+  const src = slice('const dTxt=', '\nconst rng=', 0).replace(/^=/, 'const dTxt=');
+  const span = Function('W', 'M', 'YR', `${src};return span`)(W, M, 2027);
+  const L = (s) => new Date(s + 'T00:00:00');
+  assert.equal(span(L('2026-10-23'), L('2027-02-15')), 'الجمعة 23 أكتوبر 2026 ← الاثنين 15 فبراير 2027');
+  assert.equal(span(L('2027-03-09'), L('2027-03-12')), 'الثلاثاء 9 مارس ← الجمعة 12 مارس');
+  assert.equal(span(L('2027-12-31'), L('2027-12-31')), 'الجمعة 31 ديسمبر');
+  assert.equal(span(L('2028-01-05'), L('2028-01-08')), 'الأربعاء 5 يناير 2028 ← السبت 8 يناير 2028');
+});
+
+test('Hijri date sits on its own line under the Gregorian date in event cards', () => {
+  assert.ok(html.includes('<div class="meta hj">'), 'hijri line');
+  assert.ok(!html.includes("' · '+esc(hij(x.S))"), 'old inline hijri gone');
+});

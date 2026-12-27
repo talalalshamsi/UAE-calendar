@@ -82,6 +82,7 @@ test('page wiring: block above the long weekends, old pills removed, cache bumpe
   assert.ok(!html.includes('id="nowbar"'), 'old pills gone');
   assert.match(html, /const SOON=30/);
   assert.ok(html.includes('soon(all(),today,SOON).on.map(x=>x.id)'), 'plain list skips the folded events');
+  assert.ok(html.includes('المناسبات الجارية كلها فوق في «تجري الآن»'), 'empty list says where the folded events are');
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   assert.match(sw, /uaecal-v21/);
 });

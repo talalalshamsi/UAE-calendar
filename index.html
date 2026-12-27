@@ -462,8 +462,8 @@ function renderList(){
  const m0=new Date(today.getFullYear(),today.getMonth(),1);
  // المناسبات الجارية التي بدأت قبل هذا الشهر تظهر أولاً تحت «مستمرة الآن»، والباقي حسب شهر بدايته الفعلي
  const L=all().filter(x=>match(x)&&(st.past||x.Ee>=today)).map(x=>({x,k:x.S<m0&&x.Ee>=today?-1:x.S.getFullYear()*12+x.S.getMonth()})).sort((a,b)=>a.k-b.k||a.x.S-b.x.S);
- if(plain()){const f=new Set(soon(all(),today,SOON).on.map(x=>x.id));for(let i=L.length-1;i>=0;i--)if(f.has(L[i].x.id))L.splice(i,1)} // الطويلة الجارية موجودة فوق في «تجري الآن»
- if(!L.length){main.innerHTML='<p class="empty">لا توجد نتائج. جرّب تصفية أخرى أو فعّل «المنتهية».</p>';return}
+ let fold=0;if(plain()){const f=new Set(soon(all(),today,SOON).on.map(x=>x.id));for(let i=L.length-1;i>=0;i--)if(f.has(L[i].x.id)){L.splice(i,1);fold++}} // الطويلة الجارية موجودة فوق في «تجري الآن»
+ if(!L.length){main.innerHTML=fold?'<p class="empty">المناسبات الجارية كلها فوق في «تجري الآن»، وما بعدها شي في التقويم حالياً.</p>':'<p class="empty">لا توجد نتائج. جرّب تصفية أخرى أو فعّل «المنتهية».</p>';return}
  const g=new Map();L.forEach(o=>{(g.get(o.k)||g.set(o.k,[]).get(o.k)).push(o.x)});
  main.innerHTML=[...g].map(([k,a])=>`<section class="month"><h2>${k<0?'مستمرة الآن':M[k%12]+(Math.floor(k/12)!==YR?' '+Math.floor(k/12):'')} <small>${evN(a.length)}</small></h2><div class="list">${a.map(card).join('')}</div></section>`).join('')}
 

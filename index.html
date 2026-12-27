@@ -58,12 +58,40 @@ button,input,textarea{font:inherit;color:inherit}
 </header>
 
 <style>
-.now-bar{padding:8px 0 4px}
-.now-bar .wrap{display:flex;gap:10px;align-items:center;overflow-x:auto;scrollbar-width:none}
-.now-bar strong{flex:none;color:var(--red);font-size:13px;font-weight:500}
-.pill{flex:none;background:var(--sand);color:var(--ink);border-radius:99px;padding:6px 14px;font-size:14px;white-space:nowrap}
+/* القريب: مناسبات الـ 30 يوم الجاية تحت عدّاد أقرب إجازة، والطويلة الجارية مطوية بسطر واحد */
+.soon{padding:16px 0 4px}
+.soon h2{font-size:20px;margin-bottom:10px;display:flex;align-items:baseline;gap:8px}
+.soon h2 small{font-size:13px;color:var(--mute);font-family:"IBM Plex Sans Arabic";font-weight:400}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}
+.soon details>summary{list-style:none;cursor:pointer}
+.soon details>summary::-webkit-details-marker{display:none}
+.sr{background:var(--card);border:1px solid var(--line);border-radius:14px;align-self:start}
+.sr>summary{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:9px 12px;min-height:58px}
+.sr[open]>summary{border-bottom:1px solid var(--line)}
+.sd{background:var(--sand);border-radius:8px;text-align:center;line-height:1.1;padding:5px 0}
+.sd b{display:block;font-family:"Reem Kufi";font-size:19px}
+.sd span{font-size:11px;color:var(--mute)}
+.sr.hol .sd{background:var(--soft);color:var(--red)}.sr.hol .sd span{color:var(--red);opacity:.8}
+.sr.sch .sd{background:color-mix(in srgb,var(--gold) 28%,var(--card))}
+.sr.mine .sd{background:var(--ink);color:var(--bg)}.sr.mine .sd span{color:inherit;opacity:.7}
+.stt{font-weight:500;font-size:15px;line-height:1.35}
+.sm{font-size:12.5px;color:var(--mute)}
+.sw{font-size:12.5px;color:var(--red);white-space:nowrap}
+.sr .ev{border:0;border-radius:0 0 14px 14px}
+.sfold{margin-bottom:8px}
+.sfold>summary{display:flex;gap:10px;align-items:center;background:var(--sand);border-radius:12px;padding:10px 14px;min-height:46px}
+.sfold>summary strong{flex:none;color:var(--red);font-size:14px;font-weight:500}
+.sfold>summary .sp{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfold>summary .sc{flex:none;font-size:12px;color:var(--mute)}
+.sfold>summary::after,.smore>summary::after{content:"‹";flex:none;color:var(--mute);transform:rotate(-90deg);transition:transform .15s}
+.sfold[open]>summary::after,.smore[open]>summary::after{transform:rotate(90deg)}
+.sfold[open]>summary{margin-bottom:8px}
+.smore{margin-top:8px}
+.smore>summary{display:flex;gap:8px;align-items:center;color:var(--red);font-size:14px;font-weight:500;min-height:40px}
+.smore[open]>summary{margin-bottom:8px}
+.soon .empty{padding:12px 0;text-align:start}
 </style>
-<div class="now-bar" id="nowbar" hidden><div class="wrap" id="nowlist"></div></div>
+<section class="soon" id="soon" aria-label="القريب" hidden><div class="wrap"><h2>القريب <small>الـ 30 يوم الجاية</small></h2><div id="soonb"></div></div></section>
 
 <style>
 .lw{padding:18px 0 8px}
@@ -355,8 +383,11 @@ const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.hidde
 const hols=B.filter(x=>x.ty==='hol').sort((a,b)=>a.S-b.S);
 // سنة العرض: سنة أقرب إجازة رسمية قادمة، أو آخر سنة في البيانات
 const YR=((hols.find(x=>x.Ee>=today)||hols[hols.length-1]||{S:today}).S).getFullYear();
-{const nx=hols.find(x=>x.Ee>=today),el=document.getElementById('next');
- if(nx){const n=diff(nx.S);
+// cdown:start عدّاد أقرب إجازة رسمية: أول إجازة ما خلصت، وكم يوم باقي على بدايتها (صفر أو أقل = جارية)
+const cdown=(hs,t)=>{const x=hs.find(h=>h.Ee>=t);return x?{x,n:Math.round((x.S-t)/864e5)}:null};
+// cdown:end
+{const cd=cdown(hols,today),nx=cd&&cd.x,el=document.getElementById('next');
+ if(nx){const n=cd.n;
   el.innerHTML=`<div class="big">${n<=0?'الآن':n}<small>${n<=0?'إجازة جارية':n===1?'يوم واحد':n===2?'يومان متبقيان':n<=10?'أيام متبقية':'يوماً متبقياً'}</small></div><div><span style="opacity:.85;font-size:14px">أقرب إجازة رسمية</span><h2>${esc(nx.t)}</h2><p>${esc(rng(nx))} · ${ST[nx.st][0]}</p></div>`}
  else el.innerHTML='<div><h2>ما في إجازات رسمية قادمة في التقويم حالياً</h2></div>'}
 
@@ -371,10 +402,13 @@ const YR=((hols.find(x=>x.Ee>=today)||hols[hols.length-1]||{S:today}).S).getFull
  if(today>=y0&&today<y1)h+=`<span class="now" style="right:${pos(today)}%"></span>`;
  r.innerHTML=h}
 
-// happening now
-{const on=B.filter(x=>x.S<=today&&x.Ee>=today&&x.st!=='m');
- if(on.length){document.getElementById('nowbar').hidden=false;
-  document.getElementById('nowlist').innerHTML='<strong>يجري الآن</strong>'+on.map(x=>`<span class="pill">${esc(x.t)} · حتى ${x.Ee.getDate()} ${M[x.Ee.getMonth()]}${x.Ee.getFullYear()!==today.getFullYear()?' '+x.Ee.getFullYear():''}</span>`).join('')}}
+// soon:start القريب: on = الطويلة الجارية الحين (14 يوم أو أكثر) تنطوي بسطر «تجري الآن»
+// up = كل شي يبدأ خلال الأيام الجاية (أو جاري وقصير)، مرتب حسب البداية
+const soon=(A,t,days)=>{const end=new Date(t.getFullYear(),t.getMonth(),t.getDate()+days);
+ const long=x=>Math.round((x.Ee-x.S)/864e5)+1>=14,live=x=>x.S<=t&&x.Ee>=t;
+ return{on:A.filter(x=>live(x)&&long(x)).sort((a,b)=>a.Ee-b.Ee||a.S-b.S),
+  up:A.filter(x=>x.Ee>=t&&x.S<=end&&!(live(x)&&long(x))).sort((a,b)=>a.S-b.S||a.Ee-b.Ee)}};
+// soon:end
 
 // long weekends
 {const off=new Set();hols.forEach(x=>{for(let d=x.S;d<=x.Ee;d=add(d,1))off.add(iso(d))});
@@ -428,7 +462,8 @@ function renderList(){
  const m0=new Date(today.getFullYear(),today.getMonth(),1);
  // المناسبات الجارية التي بدأت قبل هذا الشهر تظهر أولاً تحت «مستمرة الآن»، والباقي حسب شهر بدايته الفعلي
  const L=all().filter(x=>match(x)&&(st.past||x.Ee>=today)).map(x=>({x,k:x.S<m0&&x.Ee>=today?-1:x.S.getFullYear()*12+x.S.getMonth()})).sort((a,b)=>a.k-b.k||a.x.S-b.x.S);
- if(!L.length){main.innerHTML='<p class="empty">لا توجد نتائج. جرّب تصفية أخرى أو فعّل «المنتهية».</p>';return}
+ let fold=0;if(plain()){const f=new Set(soon(all(),today,SOON).on.map(x=>x.id));for(let i=L.length-1;i>=0;i--)if(f.has(L[i].x.id)){L.splice(i,1);fold++}} // الطويلة الجارية موجودة فوق في «تجري الآن»
+ if(!L.length){main.innerHTML=fold?'<p class="empty">المناسبات الجارية كلها فوق في «تجري الآن»، وما بعدها شي في التقويم حالياً.</p>':'<p class="empty">لا توجد نتائج. جرّب تصفية أخرى أو فعّل «المنتهية».</p>';return}
  const g=new Map();L.forEach(o=>{(g.get(o.k)||g.set(o.k,[]).get(o.k)).push(o.x)});
  main.innerHTML=[...g].map(([k,a])=>`<section class="month"><h2>${k<0?'مستمرة الآن':M[k%12]+(Math.floor(k/12)!==YR?' '+Math.floor(k/12):'')} <small>${evN(a.length)}</small></h2><div class="list">${a.map(card).join('')}</div></section>`).join('')}
 
@@ -466,7 +501,7 @@ function renderMine(){
  document.getElementById('bkc').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('bkt').value);toast('تم النسخ')}catch(e){document.getElementById('bkt').select();toast('حدد النص وانسخه')}};
  document.getElementById('bki').onclick=()=>{try{const o=JSON.parse(document.getElementById('bkt').value);
   if(!Array.isArray(o.mine))throw 0;mine=o.mine.filter(x=>x&&typeof x.t==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.s)).map(x=>({id:String(x.id||'m'+Date.now()+Math.random()),t:x.t.slice(0,80),s:x.s,e:/^\d{4}-\d\d-\d\d$/.test(x.e)?x.e:undefined,p:String(x.p||'').slice(0,200)}));
-  if(Array.isArray(o.fav))favs=new Set(o.fav.map(String));sv('uaecal-mine',mine);sv('uaecal-fav',[...favs]);toast('تم الاسترجاع');render()}catch(e){toast('النص غير صالح')}}}
+  if(Array.isArray(o.fav))favs=new Set(o.fav.map(String));sv('uaecal-mine',mine);sv('uaecal-fav',[...favs]);toast('تم الاسترجاع');render();renderSoon()}catch(e){toast('النص غير صالح')}}}
 
 // dialog
 const dlg=document.getElementById('dlg'),frm=document.getElementById('frm');let editing=null;
@@ -479,14 +514,31 @@ frm.onsubmit=e=>{if(e.submitter&&e.submitter.value==='cancel')return;
  const o={id:editing?.id||'m'+Date.now(),t:document.getElementById('ft').value.trim(),s:document.getElementById('fs').value,e:document.getElementById('fe').value||undefined,p:document.getElementById('fp').value.trim()};
  if(!o.t||!o.s){e.preventDefault();return}
  if(o.e&&o.e<o.s)o.e=undefined;
- mine=editing?mine.map(x=>x.id===o.id?o:x):mine.concat(o);sv('uaecal-mine',mine);toast(editing?'تم التعديل':'تمت الإضافة');render()};
-document.getElementById('fdel').onclick=()=>{mine=mine.filter(x=>x.id!==editing.id);favs.delete(editing.id);sv('uaecal-mine',mine);sv('uaecal-fav',[...favs]);dlg.close();toast('تم الحذف');render()};
+ mine=editing?mine.map(x=>x.id===o.id?o:x):mine.concat(o);sv('uaecal-mine',mine);toast(editing?'تم التعديل':'تمت الإضافة');render();renderSoon()};
+document.getElementById('fdel').onclick=()=>{mine=mine.filter(x=>x.id!==editing.id);favs.delete(editing.id);sv('uaecal-mine',mine);sv('uaecal-fav',[...favs]);dlg.close();toast('تم الحذف');render();renderSoon()};
 
 main.onclick=e=>{
  const s=e.target.closest('.star');if(s){const id=s.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);sv('uaecal-fav',[...favs]);s.setAttribute('aria-pressed',favs.has(id));if(st.fav||st.v==='mine')render();return}
  const ed=e.target.closest('[data-ed]');if(ed){openDlg(ed.dataset.ed);return}
  const n=e.target.closest('.nav');if(n){if(n.disabled)return;st.cm=new Date(st.cm.getFullYear(),st.cm.getMonth()+ +n.dataset.n,1);st.sel=null;render();return}
  const d=e.target.closest('.dc[data-d]');if(d){const v=pd(d.dataset.d);st.sel=st.sel&&+st.sel===+v?null:v;render();document.getElementById('dayl').scrollIntoView({behavior:'smooth',block:'nearest'})}};
+// القريب: صف مختصر لكل مناسبة، ولما تنضغط تفتح بطاقتها الكاملة
+const plain=()=>!st.q&&st.ty==='all'&&st.em==='all'&&!st.fav&&!st.past;
+const sRow=(x,live)=>{const n=diff(x.S);
+ const w=live&&x.l?'جارية':live?'حتى '+x.Ee.getDate()+' '+M[x.Ee.getMonth()]+(x.Ee.getFullYear()!==today.getFullYear()?' '+x.Ee.getFullYear():''):n<=0?'اليوم':n===1?'غداً':'بعد '+dN(n);
+ return `<details class="sr ${x.ty}"><summary><div class="sd"><b>${x.S.getDate()}</b><span>${M[x.S.getMonth()]}</span></div><div><div class="stt">${esc(x.t)}</div><div class="sm">${esc(x.l||(x.ty==='mine'?T.mine:E[x.em]))}${x.st==='x'?' · '+ST.x[0]:''}</div></div><span class="sw">${w}</span></summary>${card(x)}</details>`};
+const SOON=30,SHOW=5;
+function renderSoon(){const{on,up}=soon(all(),today,SOON),el=document.getElementById('soonb');
+ document.getElementById('soon').hidden=false;let h='';
+ if(on.length)h+=`<details class="sfold"><summary><strong>تجري الآن</strong><span class="sp">${on.map(x=>esc(x.t)).join('، ')}</span><span class="sc">${evN(on.length)}</span></summary><div class="sl">${on.map(x=>sRow(x,true)).join('')}</div></details>`;
+ const r=x=>sRow(x,x.S<=today);
+ h+=up.length?`<div class="sl">${up.slice(0,SHOW).map(r).join('')}</div>`+(up.length>SHOW?`<details class="smore"><summary>عرض الباقي (${up.length-SHOW})</summary><div class="sl">${up.slice(SHOW).map(r).join('')}</div></details>`:''):'<p class="empty">ما فيه مناسبات في الـ 30 يوم الجاية.</p>';
+ el.innerHTML=h}
+document.getElementById('soon').onclick=e=>main.onclick(e);
+// النجمة تتحدث في كل مكان تظهر فيه نفس المناسبة (فوق في القريب وتحت في القائمة)
+document.addEventListener('click',e=>{const s=e.target.closest('.star');if(!s)return;const on=favs.has(s.dataset.id);
+ document.querySelectorAll('.star').forEach(b=>{if(b.dataset.id===s.dataset.id)b.setAttribute('aria-pressed',on)})});
+renderSoon();
 render();
 document.getElementById('offs').innerHTML='تأكد من المواعيد من المصادر الرسمية: '+Object.values(OFF).map(([u,n])=>`<a href="${u}" target="_blank" rel="noopener" style="color:inherit">${n}</a>`).join(' · ');
 }

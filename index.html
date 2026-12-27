@@ -58,6 +58,19 @@ button,input,textarea{font:inherit;color:inherit}
 </header>
 
 <style>
+.lw{padding:18px 0 8px}
+.lw h2{font-size:20px;margin-bottom:12px}
+.lwg{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.lwc{flex:0 0 min(78%,250px);scroll-snap-align:start;background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.lwc .n{font-family:"Reem Kufi";font-size:30px;color:var(--red);line-height:1}
+.lwc .n span{font-size:15px;color:var(--mute);font-family:"IBM Plex Sans Arabic"}
+.lwc h3{font-size:17px;margin:6px 0 2px;font-family:"IBM Plex Sans Arabic"}
+.lwc p{margin:0;font-size:14px;color:var(--mute)}
+</style>
+
+<section class="lw"><div class="wrap"><h2>الإجازات الطويلة</h2><div class="lwg" id="lw"></div></div></section>
+
+<style>
 /* القريب: مناسبات الـ 30 يوم الجاية تحت عدّاد أقرب إجازة، والطويلة الجارية مطوية بسطر واحد */
 .soon{padding:16px 0 4px}
 .soon h2{font-size:20px;margin-bottom:10px;display:flex;align-items:baseline;gap:8px}
@@ -80,18 +93,6 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <section class="soon" id="soon" aria-label="القريب" hidden><div class="wrap"><h2>القريب <small>الـ 30 يوم الجاية</small></h2><div id="soonb"></div></div></section>
 
-<style>
-.lw{padding:18px 0 8px}
-.lw h2{font-size:20px;margin-bottom:12px}
-.lwg{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
-.lwc{flex:0 0 min(78%,250px);scroll-snap-align:start;background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
-.lwc .n{font-family:"Reem Kufi";font-size:30px;color:var(--red);line-height:1}
-.lwc .n span{font-size:15px;color:var(--mute);font-family:"IBM Plex Sans Arabic"}
-.lwc h3{font-size:17px;margin:6px 0 2px;font-family:"IBM Plex Sans Arabic"}
-.lwc p{margin:0;font-size:14px;color:var(--mute)}
-</style>
-
-<section class="lw"><div class="wrap"><h2>الإجازات الطويلة</h2><div class="lwg" id="lw"></div></div></section>
 
 <style>
 .tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0;margin-top:8px}
@@ -117,31 +118,31 @@ button,input,textarea{font:inherit;color:inherit}
 
 <style>
 main{padding:6px 0 30px;min-height:60vh}
-.month{margin-top:24px}
+.month{margin-top:20px}
 .month h2{font-size:28px;display:flex;align-items:baseline;gap:10px}
 .month h2 small{font-size:14px;color:var(--mute);font-family:"IBM Plex Sans Arabic";font-weight:400}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px}
-.ev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:start}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px;margin-top:10px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:start}
 /* البطاقة مطوية: مربع التاريخ والعنوان وسطر واحد، والضغط في أي مكان من رأسها يفتح الباقي مكانه */
-.evh{position:relative;display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center}
+.evh{position:relative;display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center}
 .evh h3 button{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .evh h3 button::after{content:"";position:absolute;inset:-6px;border-radius:14px}
 .evh h3 button:focus-visible{outline:none}.evh h3 button:focus-visible::after{outline:3px solid var(--red)}
 @media (hover:hover){.evh:hover h3{color:var(--red)}}
-.sum{font-size:13px;color:var(--mute);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.sum{font-size:12.5px;color:var(--mute);margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
 .sum .tag{font-size:11px;padding:0 6px;line-height:1.6}
 .chev{display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:translateY(-2px) rotate(-45deg);transition:transform .2s;margin-inline-start:2px}.ev.open .chev{transform:translateY(1px) rotate(135deg)}
-.evx{grid-column:1/-1;padding:4px 0 2px;padding-inline-start:74px}
+.evx{grid-column:1/-1;padding:4px 0 2px;padding-inline-start:62px}
 .ev.open .evx{animation:evin .2s ease-out}
 @keyframes evin{from{opacity:0;transform:translateY(-4px)}}
 .ev.past{opacity:.55}
-.d{background:var(--sand);border-radius:10px;text-align:center;padding:8px 0;line-height:1.1}
-.d b{display:block;font-family:"Reem Kufi";font-size:26px}
+.d{background:var(--sand);border-radius:10px;text-align:center;padding:6px 0;line-height:1.1}
+.d b{display:block;font-family:"Reem Kufi";font-size:22px}
 .d span{font-size:12px;color:var(--mute)}
 .ev.hol .d{background:var(--soft);color:var(--red)}.ev.hol .d span{color:var(--red);opacity:.8}
 .ev.sch .d{background:color-mix(in srgb,var(--gold) 28%,var(--card))}
 .ev.mine .d{background:var(--ink);color:var(--bg)}.ev.mine .d span{color:inherit;opacity:.7}
-.ev h3{font-size:18px;font-family:"IBM Plex Sans Arabic";font-weight:700}
+.ev h3{font-size:16px;line-height:1.3;font-family:"IBM Plex Sans Arabic";font-weight:700}
 .meta{font-size:13px;color:var(--mute);margin-top:4px}.meta.hj{margin-top:1px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .tag{font-size:12px;border-radius:6px;padding:2px 8px;background:var(--sand)}
@@ -149,7 +150,7 @@ main{padding:6px 0 30px;min-height:60vh}
 .ev p{margin:6px 0 0;font-size:14px}
 .acts{display:flex;gap:14px;margin-top:8px;font-size:13px;flex-wrap:wrap}
 .acts a,.acts button{color:var(--red);text-decoration:none;font-weight:500;background:none;border:0;padding:0;cursor:pointer;min-height:32px}
-.star{border:0;background:none;font-size:22px;color:var(--line);cursor:pointer;width:44px;height:44px;margin:-6px -8px 0 0}
+.star{border:0;background:none;font-size:20px;color:var(--line);cursor:pointer;width:44px;height:44px;margin:-4px -8px -4px 0;align-self:center}
 .star[aria-pressed=true]{color:var(--red)}
 .empty{padding:40px 0;text-align:center;color:var(--mute)}
 </style>
@@ -376,6 +377,9 @@ const all=()=>B.concat(mine.map(x=>prep({...x,ty:'mine',em:'fed',st:'c'})));
 const dTxt=(d,y)=>W[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]+(y?' '+d.getFullYear():'');
 const span=(a,b)=>{const ys=a.getFullYear()!==b.getFullYear();return +a===+b?dTxt(a,a.getFullYear()!==YR):dTxt(a,ys||a.getFullYear()!==YR)+' ← '+dTxt(b,ys||b.getFullYear()!==YR)};
 const rng=x=>x.l||span(x.S,x.Ee);
+// السطر المختصر في البطاقة المطوية: المدة بدون أسماء الأيام عشان تبقى سطر واحد (اليوم الواحد يبقى مع اسمه)
+const WRE=new RegExp('('+W.join('|')+') ','g');
+const rngS=x=>x.l||+x.S===+x.Ee?rng(x):rng(x).replace(WRE,'');
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2200)};
 
 // hero
@@ -450,9 +454,9 @@ function card(x){
  return `<article class="ev ${x.ty}${past?' past':''}${o?' open':''}" data-id="${esc(x.id)}">
   <div class="evh"><div class="d" aria-hidden="true"><b>${x.S.getDate()}</b><span>${M[x.S.getMonth()]}</span></div>
    <div><h3><button type="button" aria-expanded="${o}" aria-controls="${bid}">${esc(x.t)}</button></h3>
-   <div class="sum"><span>${esc(rng(x))} · ${when}</span>${badge}<span class="chev" aria-hidden="true"></span></div></div></div>
+   <div class="sum"><span>${esc(rngS(x))} · ${when}</span>${badge}<span class="chev" aria-hidden="true"></span></div></div></div>
   <button class="star" data-id="${esc(x.id)}" aria-pressed="${favs.has(x.id)}" aria-label="مفضلة">★</button>
-  <div class="evx" id="${bid}"${o?'':' hidden'}>${x.l?'':`<div class="meta hj">${esc(hij(x.S))}</div>`}
+  <div class="evx" id="${bid}"${o?'':' hidden'}>${x.l||+x.S===+x.Ee?'':`<div class="meta">${esc(rng(x))}</div>`}${x.l?'':`<div class="meta hj">${esc(hij(x.S))}</div>`}
    <div class="tags"><span class="tag">${T[x.ty]}</span>${x.ty==='mine'?'':`<span class="tag">${E[x.em]}</span><span class="tag ${s[1]}">${s[0]}</span>`}</div>
    ${x.p?`<p>${esc(x.p)}</p>`:''}
    <div class="acts"><a href="${gcal(x)}" target="_blank" rel="noopener">+ للتقويم</a><a href="${wa(x)}" target="_blank" rel="noopener">مشاركة واتساب</a>${offu(x)?`<a href="${esc(offu(x))}" target="_blank" rel="noopener">المصدر الرسمي</a>`:''}${book(x)}${x.ty==='mine'?`<button data-ed="${esc(x.id)}">تعديل</button>`:''}</div></div></article>`}

@@ -72,7 +72,7 @@ test('countdown words in the summary: today, past, tomorrow', () => {
 test('summary line: a range drops the weekday names, a single day keeps it', () => {
   const line = (k) => { const i = html.indexOf(k); assert.ok(i >= 0, k); return html.slice(i, html.indexOf('\n', i)); };
   const f = Function(`const W=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-   const rng=x=>x.r;${line('const WRE=')}${line('const rngS=')}return rngS;`)();
+   const rng=x=>x.l||x.r;${line('const WRE=')}${line('const rngS=')}return rngS;`)();
   const a = new Date(2027, 0, 21), b = new Date(2027, 5, 13);
   assert.equal(f({ S: a, Ee: b, r: 'الخميس 21 يناير ← الأحد 13 يونيو' }), '21 يناير ← 13 يونيو');
   assert.equal(f({ S: a, Ee: a, r: 'الخميس 21 يناير' }), 'الخميس 21 يناير');

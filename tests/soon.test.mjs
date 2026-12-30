@@ -76,13 +76,15 @@ test('real data on 27 Dec 2026: festivals folded, New Year first', () => {
   assert.ok(titles(up).includes('رأس السنة الميلادية'));
 });
 
-test('page wiring: block above the long weekends, old pills removed, cache bumped', () => {
+test('page wiring: block under the long weekends, old pills removed, cache bumped', () => {
   assert.ok(html.indexOf('id="soon"') > html.indexOf('id="next"'), 'under the countdown');
-  assert.ok(html.indexOf('id="soon"') < html.indexOf('id="lw"'), 'above long weekends');
+  // طلال 27 ديسمبر: «خانه الاجازات الطويله خلها فوق» — الإجازات الطويلة فوق القريب
+  assert.ok(html.indexOf('id="lw"') < html.indexOf('id="soon"'), 'long weekends above القريب');
   assert.ok(!html.includes('id="nowbar"'), 'old pills gone');
   assert.match(html, /const SOON=30/);
   assert.ok(html.includes('soon(all(),today,SOON).on.map(x=>x.id)'), 'plain list skips the folded events');
   assert.ok(html.includes('المناسبات الجارية كلها فوق في «تجري الآن»'), 'empty list says where the folded events are');
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  assert.match(sw, /uaecal-v21/);
+  // v21 أو أحدث (كل تغيير بعده يرفع الرقم)
+  assert.ok(+sw.match(/uaecal-v(\d+)/)[1] >= 21, 'cache v21 or later');
 });
